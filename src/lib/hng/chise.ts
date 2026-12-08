@@ -30,10 +30,10 @@ export function hngCard(fcode: number, glyphNum: string): string {
 
 const CHISE = "http://www.chise.org/est/view";
 
-/** Links the legacy GUI built (Home.vue, CharField.vue). Values are not URL-encoded. */
+/** Links the legacy GUI built (Home.vue, CharField.vue), with the entry character percent-encoded so they are valid URIs. */
 export const chiseLinks = {
   /** 見出し字 → CHISE character page */
-  entry: (entry: string) => `${CHISE}/character/${entry}`,
+  entry: (entry: string) => `${CHISE}/character/${encodeURIComponent(entry)}`,
   /** 大字典番号 → CHISE */
   daijiten: (djt: string) => `${CHISE}/character/a2.daijiten=${djt}`,
   /** 大漢和番号 ("M00299") → CHISE, without the leading letter */

@@ -51,7 +51,7 @@ describe("CHISE ids", () => {
     expect(chiseLinks.daijiten("00157")).toBe("http://www.chise.org/est/view/character/a2.daijiten=00157");
     expect(chiseLinks.glyph("kyu=6301")).toBe("http://www.chise.org/est/view/character/repi.hng-kyu=6301");
     expect(chiseLinks.card("12-630")).toBe("http://www.chise.org/est/view/hng-card/rep.id=12-630");
-    expect(chiseLinks.entry("京")).toBe("http://www.chise.org/est/view/character/京");
+    expect(chiseLinks.entry("京")).toBe("http://www.chise.org/est/view/character/%E4%BA%AC");
   });
 });
 
