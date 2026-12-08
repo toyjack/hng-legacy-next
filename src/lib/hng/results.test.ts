@@ -148,4 +148,10 @@ describe("query parsing", () => {
     expect(singleChar("京東")).toBeNull();
     expect(queryChars(" 京 東京\n𠀋")).toEqual(["京", "東", "𠀋"]);
   });
+  test("compatibility ideographs and variation selectors are normalized", () => {
+    expect(singleChar("不")).toBe("不"); // CJK COMPATIBILITY IDEOGRAPH-F967
+    expect(singleChar("葛\u{E0100}")).toBe("葛"); // IVS
+    expect(singleChar("京︀")).toBe("京");
+    expect(queryChars("京\u{E0101}東")).toEqual(["京", "東"]);
+  });
 });

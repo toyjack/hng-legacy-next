@@ -10,7 +10,7 @@ import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from 
 import { basename, join } from "node:path";
 import { fcode } from "../src/lib/hng/fcode";
 import { parseBooksTsv, parseGlyphTsv, parseMainTsv } from "../src/lib/hng/tsv";
-import type { Dataset, RawGlyph } from "../src/lib/hng/types";
+import { BOOK_TYPES, type Dataset, type RawGlyph } from "../src/lib/hng/types";
 
 const root = join(import.meta.dir, "..");
 const tsvDir = join(root, "data", "tsv");
@@ -37,15 +37,29 @@ for (const m of main) {
   if (mainIds.has(m.id)) warnings.push(`duplicate main id ${m.id}`);
   mainIds.add(m.id);
 }
+for (const m of main) {
+  if (Array.from(m.entry).length !== 1) warnings.push(`main ${m.id}: entry "${m.entry}" is not one character (unreachable in the GUI)`);
+  const actual = (m.entry.codePointAt(0) ?? 0).toString(16).toUpperCase();
+  if (m.ucs.toUpperCase() !== actual) warnings.push(`main ${m.id}: ucs column ${m.ucs} but entry ${m.entry} is U+${actual} (v3 uses the entry)`);
+}
 const bookIds = new Set(books.map((b) => b.id));
 for (const b of books) {
   if (!glyph_tables[b.id]) warnings.push(`book ${b.id} has no glyph table (skipped by search)`);
   if (fcode(b.no) === 0) warnings.push(`book ${b.id}: no fcode in "${b.no}"`);
+  if (!(BOOK_TYPES as readonly string[]).includes(b.type)) warnings.push(`book ${b.id}: unknown type "${b.type}"`);
+  if (!/^\d+$/.test(b.date_order)) warnings.push(`book ${b.id}: date_order "${b.date_order}" is not an integer`);
 }
 for (const [table, rows] of Object.entries(glyph_tables)) {
   if (!bookIds.has(table)) warnings.push(`glyph table ${table} has no book row`);
   const orphans = rows.filter((r) => !mainIds.has(r.id));
   if (orphans.length) warnings.push(`glyph table ${table}: ${orphans.length} rows reference unknown main ids`);
+  const seen = new Map<string, string>();
+  for (const r of rows) {
+    const prev = seen.get(r.glyph_num);
+    if (prev) warnings.push(`glyph table ${table}: glyph ${r.glyph_num} is filed under main ${prev} and ${r.id} (one image, two characters)`);
+    seen.set(r.glyph_num, r.id);
+    if (!/^[1-9]\d*$/.test(r.occerrences)) warnings.push(`glyph table ${table}: ${r.glyph_num} occurrences "${r.occerrences}"`);
+  }
 }
 
 const imagesArg = process.argv.indexOf("--images");

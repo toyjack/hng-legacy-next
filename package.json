@@ -10,7 +10,9 @@
     "lint": "eslint",
     "typecheck": "tsc --noEmit",
     "test": "bun run data && bun test",
-    "parity": "bun scripts/parity.ts"
+    "parity": "bun scripts/parity.ts",
+    "image-report": "bun scripts/image-report.ts",
+    "handoff": "bun scripts/handoff.ts"
   },
   "dependencies": {
     "next": "16.5.1",

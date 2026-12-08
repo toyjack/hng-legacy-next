@@ -1,36 +1,31 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# HNG 単字検索 — hng-legacy-next
 
-## Getting Started
+漢字字体規範史データセット（HNG）単字検索的新版：把旧版 Laravel + Vue2 应用（`../hng-legacy`）重写为 Next.js 16。
 
-First, run the development server:
+- 63 本中日韩写本 / 版本，5,527 个见出し字，48,719 个字形
+- 冻结并逐字节兼容旧 v1/v2 API；新增公开的 v3 REST API（OpenAPI 3.1）
+- 字形图片放在 Cloudflare R2（`https://hng-img.kojisho.com`）
+- 计划：重新设计的 GUI（ja / zh / en）、远程 MCP 服务器、llms.txt
+
+数据 © 漢字字体規範史データセット保存会 — https://www.hng-data.org/
+
+## 快速开始
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+bun install
+bun run dev        # 先生成 src/generated/hng-data.json，再启动 http://localhost:3000
+bun run test       # 单元 / 契约测试
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+试几个接口：
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+```bash
+curl localhost:3000/api/v3/characters/%E4%BA%AC   # 京
+curl localhost:3000/api/v3/openapi.json
+curl localhost:3000/api/v2/search/character/%E4%BA%AC
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## 文档
 
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- [`AGENTS.md`](AGENTS.md)：给 coding agent（Codex / Cursor / Antigravity / Claude Code）的规则与命令
+- [`docs/`](docs/README.md)：决策、路线图、架构、数据、API、运维、待解决问题

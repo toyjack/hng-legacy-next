@@ -234,15 +234,24 @@ function headwords(mains: RawMain[], char: string): Headword[] {
 
 // ---- public API --------------------------------------------------------------
 
-/** Exactly one code point, or null. */
+/**
+ * User input → dataset form: NFC (CJK compatibility ideographs become their
+ * unified characters) and variation selectors / IVS dropped. The dataset has
+ * neither, so this never changes what a plain character finds.
+ */
+export function normalizeQuery(value: string): string {
+  return value.normalize("NFC").replace(/[︀-️\u{E0100}-\u{E01EF}]/gu, "");
+}
+
+/** Exactly one code point after normalization, or null. */
 export function singleChar(value: string): string | null {
-  const cps = codePoints(value);
+  const cps = codePoints(normalizeQuery(value).trim());
   return cps.length === 1 ? cps[0]! : null;
 }
 
-/** Distinct code points of a query string, in order, whitespace dropped. */
+/** Distinct code points of a query string after normalization, in order, whitespace dropped. */
 export function queryChars(value: string): string[] {
-  return [...new Set(codePoints(value).filter((c) => c.trim() !== ""))];
+  return [...new Set(codePoints(normalizeQuery(value)).filter((c) => c.trim() !== ""))];
 }
 
 /** All glyphs of one character: the single-character page. */

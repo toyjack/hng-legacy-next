@@ -1,0 +1,76 @@
+# 架构
+
+## 总览
+
+```
+data/tsv/*.tsv ──(bun run data)──▶ src/generated/hng-data.json   （构建产物，不入库）
+                                          │
+                                   src/lib/hng/dataset.ts  HngData：只读、带索引
+                                          │
+                 ┌────────────────────────┼─────────────────────────┐
+         匹配模式 legacy                匹配模式 standard
+     (MySQL utf8mb4_unicode_ci 模拟)    (逐码位精确匹配)
+                 │                        │
+        src/lib/legacy/api.ts      src/lib/hng/results.ts  ◀── 唯一的结果视图模型
+        冻结的 v1 / v2                    │
+                 │          ┌─────────────┼──────────────┬──────────────┐
+        /api/v1/* /api/v2/*  /api/v3/*    GUI 页面(RSC)   MCP 工具       Markdown/llms.txt
+                             (lib/v3)     (第 6 步)       (第 7 步)      (第 7 步)
+```
+
+没有运行时数据库。全部数据（63 本文献、5,527 行 main、61 张字形表、48,719 行字形）约 3.6 MB JSON，按进程加载一次到内存。
+
+图片不经过本应用：存放在 Cloudflare R2 存储桶 `hng-glyphs`，由 `https://hng-img.kojisho.com/{book}/{glyph_num}.png` 直接提供；旧路径 `/image/{book}/{file}` 308 重定向过去。
+
+## 目录
+
+| 路径 | 作用 |
+|---|---|
+| `data/tsv/` | 数据源（从旧项目 `database/tsv` 迁入）。`main.tsv`、`books.tsv`、`sub/{book}.tsv` |
+| `scripts/build-data.ts` | TSV → `src/generated/hng-data.json`，同时输出数据校验警告 |
+| `scripts/parity.ts` | 抽样比对新旧 v1/v2（请求旧生产环境） |
+| `scripts/upload-images.ts` | 图片上传到 R2（S3 API，可断点续传） |
+| `scripts/image-report.ts` | 生成 `docs/data-issues/image-mismatch.md` |
+| `src/lib/hng/` | 领域核心：纯函数，不依赖 Next.js |
+| `src/lib/legacy/` | 冻结的 v1/v2：序列化与怪异行为，**不要「修复」** |
+| `src/lib/v3/` | v3 HTTP 约定、端点逻辑、OpenAPI |
+| `src/lib/site.ts` | 站点常量：`SITE_URL`、出处、`LICENSE`、GUI URL |
+| `src/app/api/**/route.ts` | Route Handler，只做一行转发 |
+| `src/app/image/[book]/[filename]/route.ts` | 旧图片 URL → R2 重定向 |
+| `tests/fixtures/legacy/` | 从旧生产环境抓取的响应（golden），v1/v2 逐字节比对 |
+
+## 领域核心 `src/lib/hng/`
+
+| 文件 | 内容 |
+|---|---|
+| `types.ts` | 原始行类型（字段名照搬旧 MySQL，含拼写错误 `occerrences`），`BOOK_TYPES` |
+| `tsv.ts` | TSV 解析：去 BOM、跳过空行、**每个单元格去掉行尾空格**（旧导入的行为，已用生产数据验证） |
+| `dataset.ts` | `HngData`（`mainById` 按主键排序 = 旧 InnoDB 顺序）、`getHngData()` |
+| `search.ts` | 两种匹配模式；`findMain`、`joinBook` |
+| `collation.ts` | `utf8mb4_unicode_ci` 近似：NFKD、去组合符、小写、片假名→平假名、补充平面字符全部等价、PAD SPACE、LIKE |
+| `results.ts` | **视图模型**：`getCharacterResult`、`compareCharacters`、`listBooks`、`getBook`、`getBookGlyphs`、`groupByType`、`groupByCentury`、`normalizeQuery` |
+| `sort.ts` | 年代顺序：`date_order` 按整数，再按 fcode |
+| `chise.ts` | CHISE 字 ID（`0630a` → 6301）、hngcard、CHISE 链接 |
+| `fcode.ts` / `php.ts` / `unicode.ts` | `(Hnn)` 解析、PHP `(int)` 语义、`U+XXXX` |
+| `images.ts` | R2 图片 URL；`legacyImageTarget` 只放行书目内的 id |
+
+## 两种匹配模式（核心不变量）
+
+- **legacy**：`entry = ? OR variants LIKE '%?%'`，在 MySQL 排序规则下求值，包括通配符 `%` `_`、大小写/假名不敏感、所有补充平面字符视为相同。**只给 v1/v2 用。**
+- **standard**：查询必须是一个码位（先经 `normalizeQuery`：NFC + 去掉异体字选择符），匹配 `entry` 或 `variants` 中任一码位。**GUI、v3、MCP 全部只用它。**
+
+两者在 BMP 字符上结果完全相同；差异只出现在补充平面字符（旧版 bug，新版不照搬）。`results.test.ts` 有抽样一致性测试。
+
+## 「MCP 与 GUI 结果一致」如何保证
+
+1. GUI、v3、MCP、Markdown 视图只调用 `results.ts` 的函数，自己只做序列化，不写查询逻辑。
+2. 视图切换（六类分组 / 时间轴）用 `groupByType` / `groupByCentury`，它们只分组、不过滤、不重排。
+3. 测试断言 v3 响应的 `data` 与视图模型 JSON 完全相等，并对照 OpenAPI 校验每个响应；MCP（第 7 步）也要加同样的断言。
+
+新增任何检索相关功能时：**先在 `results.ts` 加函数和测试，再分别接到 GUI / v3 / MCP**。
+
+## Next.js 16 注意事项
+
+- 本仓库是 Next.js 16.5（`cacheComponents: true`）。写代码前先查 `node_modules/next/dist/docs/`，不要凭旧版本经验。
+- Route Handler 的 `params` 是 Promise。本项目的 API 路由不读 `params`，而是从 `request.url` 自己解析路径（v1/v2 需要模拟 PHP `rawurldecode`；v3 用 `pathParam`），这样不受框架解码方式影响，也方便单元测试直接传 `Request`。
+- 不读 request 的 GET（如 `/api/v1/booklist`）会在构建时预渲染为静态响应；已验证响应头与字节保持不变。
