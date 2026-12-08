@@ -1,12 +1,17 @@
 import type { RawBook, RawGlyph, RawMain } from "./types";
 
-/** Split a TSV file into rows of cells. Handles CRLF and skips blank lines, like ParseCsv did. */
+/**
+ * Split a TSV file into rows of cells, the way the legacy ParseCsv import did:
+ * CRLF handled, blank lines skipped, and trailing spaces of every cell dropped
+ * (production has "京都国立博物館" and gok glyph_num "0097a" where the TSV
+ * files have a trailing space; verified with scripts/parity.ts).
+ */
 export function parseTsv(text: string): string[][] {
   return text
     .replace(/^﻿/, "")
     .split(/\r?\n/)
     .filter((line) => line.trim() !== "")
-    .map((line) => line.split("\t"));
+    .map((line) => line.split("\t").map((cell) => cell.replace(/ +$/, "")));
 }
 
 const MAIN_COLUMNS = {

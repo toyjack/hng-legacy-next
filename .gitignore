@@ -42,3 +42,5 @@ next-env.d.ts
 
 # generated dataset (bun run data)
 /src/generated/
+/parity-report*.json
+/.upload-progress.txt

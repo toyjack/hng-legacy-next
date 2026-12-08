@@ -42,9 +42,6 @@ describe("CHISE ids", () => {
     expect(chiseCharId("0630c")).toBe(6303);
     expect(chiseCharId("0001")).toBe(10);
   });
-  test("a trailing space defeats the suffix rule, as in the legacy code", () => {
-    expect(chiseCharId("0097a ")).toBe(970);
-  });
   test("chisechar and hngcard match the legacy SearchApiTest", () => {
     expect(chiseChar("kyu", "0630a")).toBe("kyu=6301");
     expect(hngCard(12, "0630a")).toBe("12-630");
@@ -130,10 +127,32 @@ describe("TSV parsing", () => {
     expect(books).toHaveLength(1);
     expect(books[0]).toMatchObject({ id: "dng", type: "CM", date_order: "506", koushi: "", shozo: "BL" });
   });
-  test("glyph tables keep raw values, trailing spaces included", () => {
+  test("trailing spaces of cells are dropped, as the legacy import did", () => {
     expect(parseGlyphTsv("00001\t0325\t1\t69\r\n00002\t0097a \t1\t2")).toEqual([
       { id: "00001", glyph_num: "0325", glyphs: "1", occerrences: "69" },
-      { id: "00002", glyph_num: "0097a ", glyphs: "1", occerrences: "2" },
+      { id: "00002", glyph_num: "0097a", glyphs: "1", occerrences: "2" },
     ]);
+  });
+});
+
+describe("legacy image redirect target", async () => {
+  const { getHngData } = await import("./dataset");
+  const { legacyImageTarget } = await import("./images");
+  const data = await getHngData();
+  test("known book", () => {
+    expect(legacyImageTarget(data, "kyu", "0630a")).toBe("https://hng-img.kojisho.com/kyu/0630a.png");
+    expect(legacyImageTarget(data, "doh", "019７")).toBe("https://hng-img.kojisho.com/doh/019%EF%BC%97.png");
+  });
+  test("books without glyph tables still have images", () => {
+    expect(legacyImageTarget(data, "skj", "0001")).not.toBeNull();
+  });
+  test("folders outside the bibliography are never exposed", () => {
+    expect(legacyImageTarget(data, "01_khh", "0001")).toBeNull();
+    expect(legacyImageTarget(data, "ID", "0001")).toBeNull();
+  });
+  test("path tricks", () => {
+    expect(legacyImageTarget(data, "kyu", "..")).toBeNull();
+    expect(legacyImageTarget(data, "kyu", String.raw`a\b`)).toBeNull();
+    expect(legacyImageTarget(data, "kyu", "")).toBeNull();
   });
 });

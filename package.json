@@ -9,7 +9,8 @@
     "start": "next start",
     "lint": "eslint",
     "typecheck": "tsc --noEmit",
-    "test": "bun run data && bun test"
+    "test": "bun run data && bun test",
+    "parity": "bun scripts/parity.ts"
   },
   "dependencies": {
     "next": "16.5.1",
