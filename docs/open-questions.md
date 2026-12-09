@@ -95,7 +95,17 @@ dkw 为空：M53244 啷、M61971 𡁠
 现状：照搬旧 GUI，直接拼进 `a2.daijiten=…` / `rep.daikanwa=…`（空值不生成链接）。带后缀或撇号的号码在 CHISE 上很可能打不开。
 处理方式：确认 CHISE 的写法；若无法对应，在 `src/lib/hng/chise.ts` / `results.ts` 中对这些号码返回 `null`。
 
-## Q7 🟡 一个字既是见出し字又是别的字的异体
+## Q8 ⬜ 数据许可
+
+hng-data.org 只有「© 漢字字体規範史データセット保存会」，未写明许可协议；gitlab.hng-data.org 当时无法访问（遭受攻击）。
+现状：`src/lib/site.ts` 中 `LICENSE = null`，v3/MCP 输出 `license: null`。
+处理方式：确认后只改 `LICENSE` 一处；数据集下载功能（roadmap 后续）以此为前提。
+
+---
+
+## 已解决
+
+## Q7 ✅ 一个字既是见出し字又是别的字的异体
 
 检索时会同时返回多个 headword，字形混在同一本书的列表里（与旧版行为一致）：
 
@@ -108,16 +118,5 @@ dkw 为空：M53244 啷、M61971 𡁠
 另：main 02504b 屡 的 variants 包含它自己（屡）。
 ```
 
-倾向：保持检索语义不变，GUI 在字形卡片上标出所属见出し字（`Glyph.entry` 已提供）。前端原型阶段（roadmap 第 5 步）确认。
+**结论（2026-12-09，负责人确认原型定稿）**：检索语义不变，仍返回所有命中的见出し字。GUI 单字页给每个见出し字编号，字形右上角用颜色标出所属见出し字，并加一行说明（只在命中多个见出し字时显示）。实现见 `src/components/glyph.tsx`（`HeadwordMarks`）和 `src/app/[locale]/search/[q]/page.tsx`。
 
-## Q8 ⬜ 数据许可
-
-hng-data.org 只有「© 漢字字体規範史データセット保存会」，未写明许可协议；gitlab.hng-data.org 当时无法访问（遭受攻击）。
-现状：`src/lib/site.ts` 中 `LICENSE = null`，v3/MCP 输出 `license: null`。
-处理方式：确认后只改 `LICENSE` 一处；数据集下载功能（roadmap 后续）以此为前提。
-
----
-
-## 已解决
-
-（暂无）

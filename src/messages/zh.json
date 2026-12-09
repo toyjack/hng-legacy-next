@@ -1,0 +1,139 @@
+{
+  "site": {
+    "name": "漢字字体規範史データセット",
+    "nameSub": "汉字字体规范史数据集",
+    "headerSub": "汉字字体规范史数据集",
+    "app": "单字检索",
+    "title": "汉字字体规范史数据集 单字检索",
+    "description": "收录中国、日本、韩国 63 种写本与刊本中采录的字形图像，可按字头检索。"
+  },
+  "nav": {
+    "books": "文献列表",
+    "about": "简介",
+    "api": "API",
+    "menu": "菜单",
+    "main": "主菜单",
+    "language": "语言"
+  },
+  "search": {
+    "placeholder": "输入汉字",
+    "submit": "检索",
+    "label": "检索汉字"
+  },
+  "types": {
+    "CM": "中国写本",
+    "CP": "中国刊本",
+    "JM": "日本写本",
+    "JP": "日本刊本",
+    "K": "韩国资料",
+    "X": "其他资料"
+  },
+  "home": {
+    "examples": "例",
+    "intro": "本数据库收录中国、日本、韩国 63 种写本与刊本中采录的字形图像，可按字头检索。检索结果按资料类型（中国写本、中国刊本、日本写本、日本刊本、韩国资料、其他资料）或年代排列，每个字形均可链接到 CHISE 的字形信息与用例卡片。",
+    "books": "文献",
+    "headwords": "字头",
+    "glyphs": "字形",
+    "byType": "资料类型",
+    "bookCount": "{count} 种文献",
+    "citeTitle": "出处与引用",
+    "citeText": "本数据著作权归漢字字体規範史データセット保存会所有。在论文等中使用时请注明出处。",
+    "citeExample": "漢字字体規範史データセット保存会《漢字字体規範史データセット》单字检索「東」{url}（{date}访问）",
+    "devTitle": "程序与 AI 访问",
+    "devText": "与网页相同的检索结果，也以机器可读的形式提供。",
+    "devApi": "Web API（v3，OpenAPI 规范）",
+    "devMcp": "MCP 服务器（供 AI 助手检索）",
+    "devLlms": "llms.txt 与 Markdown 版页面"
+  },
+  "book": {
+    "short": "简称",
+    "name": "书名",
+    "type": "类型",
+    "category": "分类",
+    "date": "年代",
+    "standard": "规范性·公私",
+    "holder": "收藏处",
+    "std": "标准",
+    "nstd": "非标准",
+    "public": "公",
+    "private": "私",
+    "noGlyphs": "无字形数据",
+    "stats": "字头 / 字形 / 用例",
+    "quote": "《{name}》"
+  },
+  "char": {
+    "ucs": "码位",
+    "variants": "异体字",
+    "daijiten": "大字典",
+    "daikanwa": "大汉和",
+    "chise": "在 CHISE 中查看",
+    "books": "文献",
+    "glyphs": "字形",
+    "occurrences": "用例",
+    "occ": "{count}例",
+    "byType": "按类型",
+    "byDate": "按年代",
+    "view": "显示方式",
+    "century": "{century}世纪",
+    "none": "没有字形",
+    "headwordMark": "字头 {n}",
+    "multiNote": "此字对应多个字头（既是字头，又是另一字头的异体）。字形右上角的标记表示其所属字头。",
+    "notFound": "未收录「{char}」。",
+    "notFoundHint": "请输入一个作为字头或异体字收录的汉字。",
+    "imageAlt": "{entry}（{book} {num}）",
+    "chiseTitle": "CHISE：{book} {num}"
+  },
+  "compare": {
+    "title": "字形对比",
+    "book": "文献",
+    "noGlyph": "无字形",
+    "notFound": "未收录的字：{chars}",
+    "truncated": "一次最多对比 {max} 个字，已显示前 {max} 个。"
+  },
+  "books": {
+    "title": "文献列表",
+    "all": "全部",
+    "filter": "按资料类型筛选",
+    "count": "{shown} / {total}"
+  },
+  "bookPage": {
+    "back": "文献列表",
+    "page": "页",
+    "prev": "上一页",
+    "next": "下一页",
+    "range": "{from}–{to} / {total}",
+    "empty": "此文献没有字形数据。"
+  },
+  "about": {
+    "title": "简介",
+    "body1": "「漢字字体規範史データセット」（HNG，汉字字体规范史数据集）是为研究汉字字体规范的历史，从中国、日本、韩国的写本与刊本中采录字形而建立的数据集。本网站提供其单字检索。",
+    "body2": "收录范围：文献 {books} 种，字头 {headwords} 个，字形 {glyphs} 个。每个字形均链接到 CHISE 的字形信息与用例卡片。",
+    "sourceTitle": "出处",
+    "source": "数据著作权归漢字字体規範史データセット保存会所有。原始数据与详细信息请见 <link>www.hng-data.org</link>。",
+    "licenseTitle": "使用条件",
+    "licenseUnknown": "数据的使用许可条件正在确认中。使用时请注明出处。",
+    "oldSite": "旧版单字检索：<link>search.hng-data.org</link>"
+  },
+  "apiDocs": {
+    "title": "API",
+    "intro": "以 JSON 返回与网页相同检索结果的公开 API（v3）。无需认证，支持 CORS。",
+    "spec": "OpenAPI 规范",
+    "endpoints": "端点",
+    "eCharacter": "单字检索结果（字头与全部字形）",
+    "eSearch": "多字检索（按字返回）",
+    "eCompare": "字形对比（按文献分行）",
+    "eBooks": "文献列表",
+    "eBook": "文献详情",
+    "eBookGlyphs": "文献的字形列表（分页）",
+    "legacy": "旧版 API（v1、v2）仍保持兼容提供。",
+    "mcpTitle": "MCP 服务器",
+    "mcpSoon": "供 AI 助手进行相同检索的 MCP 服务器正在准备中。"
+  },
+  "notFound": {
+    "title": "页面不存在",
+    "text": "请检查网址，或直接检索。"
+  },
+  "footer": {
+    "source": "数据出处"
+  }
+}

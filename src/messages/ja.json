@@ -1,0 +1,139 @@
+{
+  "site": {
+    "name": "漢字字体規範史データセット",
+    "nameSub": "Hanzi Normative Glyphs Dataset",
+    "headerSub": "漢字字体規範史データセット",
+    "app": "単字検索",
+    "title": "漢字字体規範史データセット 単字検索",
+    "description": "中国・日本・韓国の写本・版本 63 種から採録した字形画像を、見出し字ごとに検索できるデータベース。"
+  },
+  "nav": {
+    "books": "文献一覧",
+    "about": "概要",
+    "api": "API",
+    "menu": "メニュー",
+    "main": "メインメニュー",
+    "language": "言語"
+  },
+  "search": {
+    "placeholder": "漢字を入力",
+    "submit": "検索",
+    "label": "漢字を検索"
+  },
+  "types": {
+    "CM": "中国写本",
+    "CP": "中国版本",
+    "JM": "日本写本",
+    "JP": "日本版本",
+    "K": "韓国資料",
+    "X": "その他資料"
+  },
+  "home": {
+    "examples": "例",
+    "intro": "本データベースは、中国・日本・韓国の写本・版本 63 種から採録した字形画像を、見出し字ごとに検索するためのものです。検索結果は資料の種類別（中国写本・中国版本・日本写本・日本版本・韓国資料・その他資料）または年代順に表示され、各字形から CHISE の字形情報と用例カードを参照できます。",
+    "books": "文献",
+    "headwords": "見出し字",
+    "glyphs": "字形",
+    "byType": "資料の種類",
+    "bookCount": "{count} 文献",
+    "citeTitle": "出典と引用",
+    "citeText": "本データの著作権は漢字字体規範史データセット保存会に帰属します。論文等で利用する際は出典を明記してください。",
+    "citeExample": "漢字字体規範史データセット保存会『漢字字体規範史データセット』単字検索「東」{url}（{date}閲覧）",
+    "devTitle": "プログラム・AI からの利用",
+    "devText": "画面と同じ検索結果を、機械可読な形式でも提供します。",
+    "devApi": "Web API（v3・OpenAPI 仕様）",
+    "devMcp": "MCP サーバー（AI アシスタントから検索）",
+    "devLlms": "llms.txt と Markdown 版ページ"
+  },
+  "book": {
+    "short": "略称",
+    "name": "書名",
+    "type": "種類",
+    "category": "分類",
+    "date": "年代",
+    "standard": "規範性・公私",
+    "holder": "所蔵",
+    "std": "標準",
+    "nstd": "非標準",
+    "public": "公",
+    "private": "私",
+    "noGlyphs": "字形データなし",
+    "stats": "見出し字 / 字形 / 用例",
+    "quote": "『{name}』"
+  },
+  "char": {
+    "ucs": "符号位置",
+    "variants": "異体字",
+    "daijiten": "大字典",
+    "daikanwa": "大漢和",
+    "chise": "CHISE で見る",
+    "books": "文献",
+    "glyphs": "字形",
+    "occurrences": "用例",
+    "occ": "{count}例",
+    "byType": "種類別",
+    "byDate": "年代順",
+    "view": "表示方法",
+    "century": "{century}世紀",
+    "none": "字形がありません",
+    "headwordMark": "見出し字 {n}",
+    "multiNote": "この字は複数の見出し字に当たります（見出し字であり、別の見出し字の異体字でもあります）。字形の右上の印が所属する見出し字です。",
+    "notFound": "「{char}」は収録されていません。",
+    "notFoundHint": "見出し字または異体字として登録されている一字を入力してください。",
+    "imageAlt": "{entry}（{book} {num}）",
+    "chiseTitle": "CHISE: {book} {num}"
+  },
+  "compare": {
+    "title": "字形対比",
+    "book": "文献",
+    "noGlyph": "字形なし",
+    "notFound": "収録されていない字：{chars}",
+    "truncated": "一度に対比できるのは {max} 字までです。先頭の {max} 字を表示しています。"
+  },
+  "books": {
+    "title": "文献一覧",
+    "all": "すべて",
+    "filter": "資料の種類で絞り込む",
+    "count": "{shown} / {total}"
+  },
+  "bookPage": {
+    "back": "文献一覧",
+    "page": "ページ",
+    "prev": "前のページ",
+    "next": "次のページ",
+    "range": "{from}–{to} / {total}",
+    "empty": "この文献には字形データがありません。"
+  },
+  "about": {
+    "title": "概要",
+    "body1": "「漢字字体規範史データセット」（HNG）は、漢字字体の規範の歴史を研究するために、中国・日本・韓国の写本・版本から字形を採録したデータセットです。本サイトはその単字検索を提供します。",
+    "body2": "収録範囲：文献 {books} 種、見出し字 {headwords} 字、字形 {glyphs} 件。各字形は CHISE の字形情報および用例カードにリンクしています。",
+    "sourceTitle": "出典",
+    "source": "データの著作権は漢字字体規範史データセット保存会に帰属します。原データと詳細は <link>www.hng-data.org</link> を参照してください。",
+    "licenseTitle": "利用条件",
+    "licenseUnknown": "利用許諾の条件は現在確認中です。利用の際は出典を明記してください。",
+    "oldSite": "旧版の単字検索：<link>search.hng-data.org</link>"
+  },
+  "apiDocs": {
+    "title": "API",
+    "intro": "画面と同じ検索結果を JSON で取得できる公開 API（v3）です。認証は不要で、CORS に対応しています。",
+    "spec": "OpenAPI 仕様",
+    "endpoints": "エンドポイント",
+    "eCharacter": "一字の検索結果（見出し字と全字形）",
+    "eSearch": "複数字の検索（字ごとの結果）",
+    "eCompare": "字形対比（文献ごとの行）",
+    "eBooks": "文献一覧",
+    "eBook": "文献の詳細",
+    "eBookGlyphs": "文献の字形一覧（ページ分割）",
+    "legacy": "旧版の API（v1・v2）も互換のまま提供しています。",
+    "mcpTitle": "MCP サーバー",
+    "mcpSoon": "AI アシスタントから同じ検索を行うための MCP サーバーを準備中です。"
+  },
+  "notFound": {
+    "title": "ページが見つかりません",
+    "text": "URL を確認するか、検索してください。"
+  },
+  "footer": {
+    "source": "データ出典"
+  }
+}

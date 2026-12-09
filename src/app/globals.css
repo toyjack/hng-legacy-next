@@ -1,26 +1,142 @@
 @import "tailwindcss";
 
+/* Theme: washi ground, sumi ink, seal red. Values come from the approved
+   step-5 prototype (docs/design/ui-prototype.html). */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  color-scheme: light dark;
+  --bg: light-dark(#edebe0, #17161a);
+  --paper: light-dark(#f8f6ee, #211f24);
+  --ink: light-dark(#1f1c1a, #ece8df);
+  --mute: light-dark(#625c55, #a8a198);
+  --rule: light-dark(#d4cfbf, #38343c);
+  --red: light-dark(#af3648, #e0707f);
+  --rose: light-dark(#c98184, #9c5a5e);
+  --tint: light-dark(#f3e4e2, #3a2328);
+  --tile: light-dark(#ffffff, #f4f1ea);
+  --type-CM: light-dark(#9e2f40, #e98593);
+  --type-CP: light-dark(#a35a1f, #e3a26a);
+  --type-JM: light-dark(#2f4f8f, #8fb0ec);
+  --type-JP: light-dark(#22706a, #79c9c0);
+  --type-K: light-dark(#5f5c14, #c9c56a);
+  --type-X: light-dark(#5b5b5b, #b9b9b9);
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-bg: var(--bg);
+  --color-paper: var(--paper);
+  --color-ink: var(--ink);
+  --color-mute: var(--mute);
+  --color-rule: var(--rule);
+  --color-red: var(--red);
+  --color-rose: var(--rose);
+  --color-tint: var(--tint);
+  --color-tile: var(--tile);
+  /* Rare characters fall back to fonts the reader may have installed. */
+  --font-sans: var(--font-noto-sans), "Noto Sans CJK JP", system-ui, sans-serif;
+  --font-serif: var(--font-noto-serif), "Noto Serif CJK JP", "Noto Serif CJK SC", "BabelStone Han", "HanaMinA", "HanaMinB", serif;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+@layer base {
+  * {
+    min-width: 0;
+  }
+  body {
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--font-sans);
+    line-height: 1.6;
+    overflow-x: clip;
+  }
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-serif);
+    line-height: 1.15;
+    text-wrap: balance;
+  }
+  a {
+    color: var(--red);
+  }
+  a:hover {
+    text-decoration-thickness: 2px;
+  }
+  :focus-visible {
+    outline: 3px solid var(--red);
+    outline-offset: 2px;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+@layer components {
+  .wrap {
+    max-width: 1240px;
+    margin-inline: auto;
+    padding-inline: max(4vw, 16px);
+  }
+
+  /* Source-type badge: tinted ground, ink text, colour swatch. Set --c. */
+  .type-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 4px 7px 4px 6px;
+    border-radius: 4px;
+    border: 1px solid color-mix(in srgb, var(--c) 45%, transparent);
+    background: color-mix(in srgb, var(--c) 14%, var(--paper));
+    color: var(--ink);
+    font: 700 12px/1 var(--font-sans);
+    letter-spacing: 0.02em;
+    vertical-align: middle;
+  }
+  .type-tag::before {
+    content: "";
+    width: 8px;
+    height: 8px;
+    border-radius: 2px;
+    background: var(--c);
+  }
+
+  .chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    min-height: 40px;
+    padding: 4px 14px;
+    border: 1px solid var(--rule);
+    border-radius: 999px;
+    background: var(--paper);
+    color: var(--ink);
+    text-decoration: none;
+    cursor: pointer;
+  }
+  .chip[aria-pressed="true"] {
+    background: var(--ink);
+    color: var(--bg);
+    border-color: var(--ink);
+  }
+
+  /* Stacked table rows on phones; cells carry data-label. */
+  @media (max-width: 600px) {
+    .stack thead {
+      display: none;
+    }
+    .stack tr {
+      display: grid;
+      padding-block: 10px;
+    }
+    .stack td {
+      display: flow-root;
+      border: 0;
+      padding: 3px 0 3px 7em;
+    }
+    .stack td::before {
+      content: attr(data-label);
+      float: left;
+      width: 6.5em;
+      margin-left: -7em;
+      color: var(--mute);
+    }
+    .stack td:empty {
+      display: none;
+    }
+  }
 }

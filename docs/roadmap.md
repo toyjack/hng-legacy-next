@@ -7,9 +7,9 @@
 | 3 | R2 图片：上传、域名、`/image` 重定向、1 年缓存 | ✅ |
 | 4 | `results.ts` 视图模型 + v3 API + OpenAPI | ✅ |
 | — | 全量 QA（2026-12-09） | ✅ 生产构建已验证；数据问题记入 `open-questions.md` |
-| 5 | **UI 原型**：用真实数据（京、東、kyu）做首页、单字页（分组 / 时间轴）、多字对比、文献列表 / 详情的可交互原型，经负责人确认 | ⏭ 下一步 |
-| 6 | 前端：单字页 → 多字对比 → 文献浏览 → i18n → about / API 文档页 | |
-| 7 | MCP 服务器（`/api/mcp`，与 GUI 一致性测试）；llms.txt、Markdown 视图、JSON-LD、sitemap | |
+| 5 | UI 原型：首页、单字页（分组 / 时间轴）、多字对比、文献列表 / 详情 | ✅ 2026-12-09 定稿，存档 `docs/design/ui-prototype.html` |
+| 6 | 前端：单字页 → 多字对比 → 文献浏览 → i18n → about / API 文档页 | ✅ 生产构建通过；统计（GA4 / Vercel Analytics）留到第 8 步部署时定 |
+| 7 | **MCP 服务器**（`/api/mcp`，与 GUI 一致性测试）；llms.txt、Markdown 视图、JSON-LD、sitemap | ⏭ 下一步 |
 | 8 | Vercel 预览 → parity + E2E + MCP 检查 → 绑定 `hng-next.kojisho.com` | |
 
 ## 第 5–8 步要点
@@ -24,7 +24,7 @@
 - 书名 tooltip（全名 / 年代 / 标准 / 公私）。
 - 「N例」链接到 HNG 卡片，字形图片链接到 CHISE。
 - 手机端每个类型一行横向滚动。
-- 页脚出处、favicon / logo / robots。
+- 页脚出处、favicon / logo / robots。（旧站 favicon.ico 是空文件、robots 只禁 `/img/`，所以新站用 HNG 印章 SVG 图标 + `app/robots.ts`。）
 - 统计：旧版用的 UA 已停止服务，改用 GA4 或 Vercel Analytics（到时确认）。
 
 **MCP 工具**

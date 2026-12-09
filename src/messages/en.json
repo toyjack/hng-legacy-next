@@ -1,0 +1,139 @@
+{
+  "site": {
+    "name": "漢字字体規範史データセット",
+    "nameSub": "Hanzi Normative Glyphs Dataset",
+    "headerSub": "Hanzi Normative Glyphs Dataset",
+    "app": "Character Search",
+    "title": "Hanzi Normative Glyphs Dataset · Character Search",
+    "description": "Glyph images collected from 63 Chinese, Japanese and Korean manuscripts and printed editions, searchable by headword."
+  },
+  "nav": {
+    "books": "Sources",
+    "about": "About",
+    "api": "API",
+    "menu": "Menu",
+    "main": "Main menu",
+    "language": "Language"
+  },
+  "search": {
+    "placeholder": "Enter a character",
+    "submit": "Search",
+    "label": "Search for a character"
+  },
+  "types": {
+    "CM": "Chinese manuscripts",
+    "CP": "Chinese prints",
+    "JM": "Japanese manuscripts",
+    "JP": "Japanese prints",
+    "K": "Korean sources",
+    "X": "Other sources"
+  },
+  "home": {
+    "examples": "Examples",
+    "intro": "This database contains glyph images collected from 63 Chinese, Japanese and Korean manuscripts and printed editions, searchable by headword. Results can be arranged by source type (Chinese manuscripts, Chinese prints, Japanese manuscripts, Japanese prints, Korean sources, other sources) or by date, and each glyph links to its record and occurrence card in CHISE.",
+    "books": "sources",
+    "headwords": "headwords",
+    "glyphs": "glyphs",
+    "byType": "Source types",
+    "bookCount": "{count} sources",
+    "citeTitle": "Source and citation",
+    "citeText": "Copyright in the data belongs to the 漢字字体規範史データセット保存会. Please cite the source when you use the data in publications.",
+    "citeExample": "漢字字体規範史データセット保存会, Hanzi Normative Glyphs (HNG) Dataset, Character Search: 東. {url} (accessed {date})",
+    "devTitle": "Access from programs and AI",
+    "devText": "The same results as the pages, in machine-readable form.",
+    "devApi": "Web API (v3, OpenAPI)",
+    "devMcp": "MCP server (search from AI assistants)",
+    "devLlms": "llms.txt and Markdown pages"
+  },
+  "book": {
+    "short": "Short title",
+    "name": "Title",
+    "type": "Type",
+    "category": "Category",
+    "date": "Date",
+    "standard": "Standard / official",
+    "holder": "Holder",
+    "std": "standard",
+    "nstd": "non-standard",
+    "public": "public",
+    "private": "private",
+    "noGlyphs": "no glyph data",
+    "stats": "Headwords / glyphs / occurrences",
+    "quote": "{name}"
+  },
+  "char": {
+    "ucs": "Code point",
+    "variants": "Variants",
+    "daijiten": "Daijiten",
+    "daikanwa": "Daikanwa",
+    "chise": "View in CHISE",
+    "books": "sources",
+    "glyphs": "glyphs",
+    "occurrences": "occurrences",
+    "occ": "{count} occ.",
+    "byType": "By type",
+    "byDate": "By date",
+    "view": "View",
+    "century": "{century, selectordinal, one {#st} two {#nd} few {#rd} other {#th}} century",
+    "none": "No glyphs found",
+    "headwordMark": "Headword {n}",
+    "multiNote": "This character matches more than one headword (it is a headword and also a variant of another headword). The mark on each glyph shows which headword it belongs to.",
+    "notFound": "“{char}” is not in the dataset.",
+    "notFoundHint": "Enter one character that is recorded as a headword or a variant.",
+    "imageAlt": "{entry} ({book} {num})",
+    "chiseTitle": "CHISE: {book} {num}"
+  },
+  "compare": {
+    "title": "Compare glyphs",
+    "book": "Source",
+    "noGlyph": "no glyph",
+    "notFound": "Not in the dataset: {chars}",
+    "truncated": "Up to {max} characters can be compared at once; showing the first {max}."
+  },
+  "books": {
+    "title": "Sources",
+    "all": "All",
+    "filter": "Filter by source type",
+    "count": "{shown} / {total}"
+  },
+  "bookPage": {
+    "back": "Sources",
+    "page": "Page",
+    "prev": "Previous page",
+    "next": "Next page",
+    "range": "{from}–{to} of {total}",
+    "empty": "This source has no glyph data."
+  },
+  "about": {
+    "title": "About",
+    "body1": "The Hanzi Normative Glyphs (HNG) Dataset (漢字字体規範史データセット) collects glyphs from Chinese, Japanese and Korean manuscripts and printed editions for research on the history of character-form standards. This site provides character search over it.",
+    "body2": "Coverage: {books} sources, {headwords} headwords and {glyphs} glyphs. Each glyph links to its record and occurrence card in CHISE.",
+    "sourceTitle": "Source",
+    "source": "Copyright in the data belongs to the 漢字字体規範史データセット保存会. See <link>www.hng-data.org</link> for the original data and details.",
+    "licenseTitle": "Terms of use",
+    "licenseUnknown": "The licence terms are being confirmed. Please cite the source when you use the data.",
+    "oldSite": "Previous character search: <link>search.hng-data.org</link>"
+  },
+  "apiDocs": {
+    "title": "API",
+    "intro": "A public API (v3) that returns the same results as the pages, in JSON. No authentication is needed, and CORS is enabled.",
+    "spec": "OpenAPI specification",
+    "endpoints": "Endpoints",
+    "eCharacter": "Results for one character (headwords and all glyphs)",
+    "eSearch": "Search several characters (results per character)",
+    "eCompare": "Compare glyphs (one row per source)",
+    "eBooks": "List of sources",
+    "eBook": "Source details",
+    "eBookGlyphs": "Glyphs of a source (paginated)",
+    "legacy": "The previous API (v1, v2) is still served unchanged.",
+    "mcpTitle": "MCP server",
+    "mcpSoon": "An MCP server that lets AI assistants run the same searches is in preparation."
+  },
+  "notFound": {
+    "title": "Page not found",
+    "text": "Check the address, or search."
+  },
+  "footer": {
+    "source": "Data source"
+  }
+}

@@ -15,7 +15,7 @@ data/tsv/*.tsv ──(bun run data)──▶ src/generated/hng-data.json   （�
         冻结的 v1 / v2                    │
                  │          ┌─────────────┼──────────────┬──────────────┐
         /api/v1/* /api/v2/*  /api/v3/*    GUI 页面(RSC)   MCP 工具       Markdown/llms.txt
-                             (lib/v3)     (第 6 步)       (第 7 步)      (第 7 步)
+                             (lib/v3)     app/[locale]    (第 7 步)      (第 7 步)
 ```
 
 没有运行时数据库。全部数据（63 本文献、5,527 行 main、61 张字形表、48,719 行字形）约 3.6 MB JSON，按进程加载一次到内存。
@@ -37,6 +37,12 @@ data/tsv/*.tsv ──(bun run data)──▶ src/generated/hng-data.json   （�
 | `src/lib/site.ts` | 站点常量：`SITE_URL`、出处、`LICENSE`、GUI URL |
 | `src/app/api/**/route.ts` | Route Handler，只做一行转发 |
 | `src/app/image/[book]/[filename]/route.ts` | 旧图片 URL → R2 重定向 |
+| `src/app/[locale]/` | GUI 页面（根布局在这里，没有 `src/app/layout.tsx`） |
+| `src/components/` | 页面组件（页头、检索框、字形卡片、书目浮层、视图切换、文献表） |
+| `src/i18n/` | next-intl：路由（ja 无前缀）、请求配置、带语言的 `Link` / router |
+| `src/messages/{ja,zh,en}.json` | 界面文案；`messages.test.ts` 保证三种语言的键和占位符一致 |
+| `src/proxy.ts` | 给页面路径补上语言段（`/search/京` → `/ja/search/京`），API、`/image`、静态文件不经过 |
+| `docs/design/ui-prototype.html` | 第 5 步定稿的原型（界面的依据） |
 | `tests/fixtures/legacy/` | 从旧生产环境抓取的响应（golden），v1/v2 逐字节比对 |
 
 ## 领域核心 `src/lib/hng/`
@@ -68,6 +74,22 @@ data/tsv/*.tsv ──(bun run data)──▶ src/generated/hng-data.json   （�
 3. 测试断言 v3 响应的 `data` 与视图模型 JSON 完全相等，并对照 OpenAPI 校验每个响应；MCP（第 7 步）也要加同样的断言。
 
 新增任何检索相关功能时：**先在 `results.ts` 加函数和测试，再分别接到 GUI / v3 / MCP**。
+
+## 前端 `src/app/[locale]/`
+
+| 路由 | 内容 | 渲染 |
+|---|---|---|
+| `/` | 首页 | 静态 |
+| `/search/{q}` | 一个字 → 单字页（`?view=date` 切到年代顺）；多个字 → 对比页（最多 20 字） | 静态外壳 + 流式；示例 京 / 東 / 京東 构建时生成，其余首次访问后缓存 |
+| `/books` | 文献一览（`?type=CM,JM` 在浏览器端筛选） | 静态 |
+| `/books/{id}` | 书目信息 + 字形（`?page=`，每页 100） | 63 本构建时生成外壳，字形网格按请求渲染 |
+| `/about`、`/api-docs` | 概要、API 说明 | 静态 |
+| 其他 | 本地化 404（`[...rest]` → `notFound()`） | — |
+
+- 语言：next-intl，`ja` 不带前缀，`/zh`、`/en` 带前缀；不按 Accept-Language 跳转，也不写语言 cookie（同一 URL 永远是同一语言）。语言取自根参数 `next/root-params`，所以页面可以静态渲染。`/ja/...` 会 307 到不带前缀的地址。
+- 页面只调用 `results.ts`；分组用 `groupByType` / `groupByCentury`。两种视图都在服务端渲染，客户端只负责选显示哪一个。
+- 开了 Partial Prefetching，`params` / `searchParams` 必须在 `<Suspense>` 里读取（否则开发时出现 `instant-shell-url-data` 提示）；新页面照这个写法。
+- 字形图片用原生 `<img loading="lazy">`，直接从 R2 加载。字体：Noto Serif JP / Noto Sans JP（next/font，按 unicode-range 分片）；罕用字回退到读者本机的 Noto CJK、BabelStone Han、花園明朝（站点不下发这些字体）。
 
 ## Next.js 16 注意事项
 
