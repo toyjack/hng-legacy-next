@@ -100,6 +100,14 @@ test.describe("legacy URLs and images", () => {
     expect(await bad.text()).toBe('{"status_code":"400"}');
     expect(bad.headers()["access-control-allow-origin"]).toBe("*");
   });
+
+  test("v1 has no CORS header (booklist included, even behind a CDN)", async ({ request }) => {
+    for (const path of ["/api/v1/booklist", `/api/v1/search/character/${KYO}`]) {
+      const res = await request.get(path);
+      expect(res.status()).toBe(200);
+      expect(res.headers()["access-control-allow-origin"]).toBeUndefined();
+    }
+  });
 });
 
 test.describe("API and AI entry points", () => {
