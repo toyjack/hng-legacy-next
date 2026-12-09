@@ -13,19 +13,26 @@
 
 ## 当前状态
 
-- **阶段**：roadmap 第 1–6 步已完成（第 5 步原型 2026-12-09 定稿，第 6 步前端已实现）；下一步是第 7 步。
-- **最近一次提交**：第 5 步原型 `ee72f6f`、第 6 步前端 `6672711`，工作区干净。
-  - 本地共有 7 个提交未推送（推送由负责人自己做）。
-- **进行中**：无。第 6 步已验证：`test`（96 个）、`typecheck`、`lint`、`build` 全部通过；在 dev server 上看过首页、单字页（两种视图、Q7 标注）、对比页、文献一览（筛选）、文献详情（分页）、404，以及 zh/en 和手机宽度。v1/v2/v3 和 `/image` 不经过 proxy，状态码和 CORS 头没有变。
-- **下一步**：第 7 步，MCP 服务器（`/api/mcp`）和一致性测试；然后是 llms.txt、Markdown 视图（`/search/京.md`）、JSON-LD、sitemap（同时在 `robots.ts` 里加 sitemap）。注意 proxy 的 matcher 会排除带扩展名的路径，`.md` 路由要写在 `[locale]` 之外，或者调整 matcher。
-- **没做 / 留着的**：统计（GA4 或 Vercel Analytics）等第 8 步部署时再定；罕用字只在 CSS 里回退到读者本机字体，站点不下发 BabelStone Han；`public/` 里还留着模板自带的 svg（没被引用）。
-- **等负责人处理**：`open-questions.md` Q1–Q6、Q8（Q7 已按原型定稿解决），都不阻塞第 7 步。
+- **阶段**：roadmap 第 1–7 步已完成；下一步是第 8 步（Vercel 部署）。
+- **最近一次提交**：第 7 步（MCP、AI 入口、CC BY-SA 4.0 许可、多字头提示改为灰色小字）已提交，工作区干净。本地有 8 个提交未推送（推送由负责人自己做）。
+- **进行中**：无。第 7 步已验证：`test`（139 个）、`typecheck`、`lint`、`build` 全部通过；在 dev server 上用真实 HTTP 调过 MCP（新旧两种协议都通，取图从 R2 实际取到 PNG），`.md` 视图、Accept 协商、llms.txt、sitemap、robots、JSON-LD 都看过。
+- **下一步**：第 8 步。部署到 Vercel 预览（要负责人同意）→ parity + E2E + MCP Inspector / Claude 连接器试用 → 绑定 `hng-next.kojisho.com`。同时定：限流（Vercel Firewall `/api/*`）、统计（GA4 或 Vercel Analytics）。要点见 `roadmap.md`「第 8 步要检查的」。
+- **没做 / 留着的**：E2E（Playwright）还没写，放在第 8 步；罕用字只在 CSS 里回退到读者本机字体；`public/` 里还留着模板自带的 svg（没被引用）。
+- **等负责人处理**：`open-questions.md` Q1–Q6，都不阻塞第 8 步。Q8 已解决：许可为 CC BY-SA 4.0。
 - **环境备忘**：
   - dev server：`bun run dev`（端口 3000）。Claude Code 的预览配置在上一级目录 `../.claude/launch.json`（名称 `next-dev`）。
+  - 本地试 MCP：`http://localhost:3000/api/mcp`（可用 `@modelcontextprotocol/client` 写个小脚本，或 MCP Inspector）。
   - 旧项目源码在 `../hng-legacy`；图片原件在 `../hng-legacy/storage/app/images`。
   - `cf` CLI 已在本机认证。外部写操作要先问负责人。
 
 ## 会话日志
+
+### 2026-12-09（傍晚）· Claude Code（Opus 5.5）
+- 第 7 步：MCP 服务器（SDK v2，`/api/mcp`，6 个 `hng_*` 工具）。`structuredContent` = v3 `data`，文本 = 页面的 Markdown 视图；测试对全部见出し字逐个比对 MCP = 视图模型 = v3 = Markdown。
+- Markdown 视图（`.md` 和 `Accept: text/markdown`，proxy 改写到 `/md/*`）、llms.txt / llms-full.txt、JSON-LD、sitemap（约 4,600 条，带语言备用链接）。
+- 决定记入 `decisions.md`「AI 入口」：工具名加 `hng_` 前缀；按 Accept 协商的 Markdown 用 private 缓存。
+- 许可：gitlab.hng-data.org 恢复后查到 HNG 仓库写的是「CC BY-SA 4.0 或 GPL v2+」，负责人决定采用 CC BY-SA 4.0（Q8 已解决）；v3 `meta` 增加 `license_url`。单字页的多字头提示改为灰色小字并写出具体字头。
+- 踩坑：shell heredoc 把 matcher 里的 `\\.` 吞成 `\.`，导致 `.md` 不经过 proxy；已修，并在 `architecture.md` 写了检查方法。
 
 ### 2026-12-09（下午）· Claude Code（Opus 5.5）
 - 第 5 步：用真实数据做了可交互原型（私有 artifact），按负责人意见改了四轮后定稿，存档到 `docs/design/ui-prototype.html`；界面决定记入 `decisions.md`。

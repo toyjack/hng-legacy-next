@@ -95,15 +95,22 @@ dkw 为空：M53244 啷、M61971 𡁠
 现状：照搬旧 GUI，直接拼进 `a2.daijiten=…` / `rep.daikanwa=…`（空值不生成链接）。带后缀或撇号的号码在 CHISE 上很可能打不开。
 处理方式：确认 CHISE 的写法；若无法对应，在 `src/lib/hng/chise.ts` / `results.ts` 中对这些号码返回 `null`。
 
-## Q8 ⬜ 数据许可
+## 已解决
+
+## Q8 ✅ 数据许可
+
+**2026-12-09 查到的情况**（gitlab.hng-data.org 已恢复，用 GitLab API 读取）：
+- `HNG/hng-basic-data`（各文献的元数据和代表字形图片）、`HNG/hng-cards_*`（石塚漢字字体資料卡片图片）、`HNG/hng-kiridashi-data` 的 README 都写着同一段许可：**CC BY-SA 4.0，或 GNU GPL v2 及以后版本（二选一）**。
+- 这些仓库都没有 LICENSE 文件，GitLab 也没识别出许可；README 提到的 `COPYING` 文件不存在。`HNG/hng-data` 没有 README。
+- 本站用的 `data/tsv`（来自旧项目）和 R2 里的字形图片，是否就是上述仓库的数据，需要负责人确认。
+- 如果采用 CC BY-SA 4.0：署名 + 相同方式共享，改作品要用相同许可；`LICENSE` 可设为 `"CC-BY-SA-4.0"`，并在概要页、页脚、llms.txt、JSON-LD 标明许可链接。
+
 
 hng-data.org 只有「© 漢字字体規範史データセット保存会」，未写明许可协议；gitlab.hng-data.org 当时无法访问（遭受攻击）。
 现状：`src/lib/site.ts` 中 `LICENSE = null`，v3/MCP 输出 `license: null`。
 处理方式：确认后只改 `LICENSE` 一处；数据集下载功能（roadmap 后续）以此为前提。
 
----
-
-## 已解决
+**结论（2026-12-09，负责人）**：采用 CC BY-SA 4.0。`src/lib/site.ts`：`LICENSE = "CC-BY-SA-4.0"`、`LICENSE_URL`；v3 `meta` 增加 `license_url`（OpenAPI 已同步）；概要页、页脚、llms.txt、Markdown、MCP 说明、JSON-LD 都标明。
 
 ## Q7 ✅ 一个字既是见出し字又是别的字的异体
 

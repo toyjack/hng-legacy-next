@@ -15,7 +15,7 @@ data/tsv/*.tsv ──(bun run data)──▶ src/generated/hng-data.json   （�
         冻结的 v1 / v2                    │
                  │          ┌─────────────┼──────────────┬──────────────┐
         /api/v1/* /api/v2/*  /api/v3/*    GUI 页面(RSC)   MCP 工具       Markdown/llms.txt
-                             (lib/v3)     app/[locale]    (第 7 步)      (第 7 步)
+                             (lib/v3)     app/[locale]    (lib/mcp)      (lib/ai)
 ```
 
 没有运行时数据库。全部数据（63 本文献、5,527 行 main、61 张字形表、48,719 行字形）约 3.6 MB JSON，按进程加载一次到内存。
@@ -34,14 +34,18 @@ data/tsv/*.tsv ──(bun run data)──▶ src/generated/hng-data.json   （�
 | `src/lib/hng/` | 领域核心：纯函数，不依赖 Next.js |
 | `src/lib/legacy/` | 冻结的 v1/v2：序列化与怪异行为，**不要「修复」** |
 | `src/lib/v3/` | v3 HTTP 约定、端点逻辑、OpenAPI |
-| `src/lib/site.ts` | 站点常量：`SITE_URL`、出处、`LICENSE`、GUI URL |
+| `src/lib/mcp/` | MCP 服务器：`server.ts`（工具定义，只调 `results.ts`）、`http.ts`（`/api/mcp` 处理函数 + CORS） |
+| `src/lib/ai/` | 面向 AI 的出口：`markdown.ts`（视图模型 → Markdown，MCP 文本也用它）、`markdown-views.ts`（`.md` 路由与 Accept 协商）、`llms.ts`、`jsonld.ts` |
+| `src/app/md/**` | Markdown 视图的内部 Route Handler（只由 proxy 改写进来，直接访问 `/md/...` 是 404） |
+| `src/app/llms.txt`、`llms-full.txt`、`sitemap.ts`、`robots.ts` | 构建时预渲染 |
+| `src/lib/site.ts` | 站点常量：`SITE_URL`、出处、许可（`LICENSE` / `LICENSE_NAME` / `LICENSE_URL`）、GUI URL |
 | `src/app/api/**/route.ts` | Route Handler，只做一行转发 |
 | `src/app/image/[book]/[filename]/route.ts` | 旧图片 URL → R2 重定向 |
 | `src/app/[locale]/` | GUI 页面（根布局在这里，没有 `src/app/layout.tsx`） |
 | `src/components/` | 页面组件（页头、检索框、字形卡片、书目浮层、视图切换、文献表） |
 | `src/i18n/` | next-intl：路由（ja 无前缀）、请求配置、带语言的 `Link` / router |
 | `src/messages/{ja,zh,en}.json` | 界面文案；`messages.test.ts` 保证三种语言的键和占位符一致 |
-| `src/proxy.ts` | 给页面路径补上语言段（`/search/京` → `/ja/search/京`），API、`/image`、静态文件不经过 |
+| `src/proxy.ts` | ① `.md` / `Accept: text/markdown` → `/md/*`；② 其余页面路径补上语言段（`/search/京` → `/ja/search/京`）。API、`/image`、`/md`、带扩展名的文件（`.md` 除外）不经过 |
 | `docs/design/ui-prototype.html` | 第 5 步定稿的原型（界面的依据） |
 | `tests/fixtures/legacy/` | 从旧生产环境抓取的响应（golden），v1/v2 逐字节比对 |
 
@@ -71,7 +75,8 @@ data/tsv/*.tsv ──(bun run data)──▶ src/generated/hng-data.json   （�
 
 1. GUI、v3、MCP、Markdown 视图只调用 `results.ts` 的函数，自己只做序列化，不写查询逻辑。
 2. 视图切换（六类分组 / 时间轴）用 `groupByType` / `groupByCentury`，它们只分组、不过滤、不重排。
-3. 测试断言 v3 响应的 `data` 与视图模型 JSON 完全相等，并对照 OpenAPI 校验每个响应；MCP（第 7 步）也要加同样的断言。
+3. 测试断言 v3 响应的 `data` 与视图模型 JSON 完全相等，并对照 OpenAPI 校验每个响应。
+4. `src/lib/mcp/server.test.ts` 通过真实的 Streamable HTTP 处理函数调用 MCP：**全部见出し字**逐个断言 `structuredContent` = 视图模型 = v3 `data`，文本 = Markdown 视图；文献、分页、对比、错误同样比对。
 
 新增任何检索相关功能时：**先在 `results.ts` 加函数和测试，再分别接到 GUI / v3 / MCP**。
 
@@ -90,6 +95,18 @@ data/tsv/*.tsv ──(bun run data)──▶ src/generated/hng-data.json   （�
 - 页面只调用 `results.ts`；分组用 `groupByType` / `groupByCentury`。两种视图都在服务端渲染，客户端只负责选显示哪一个。
 - 开了 Partial Prefetching，`params` / `searchParams` 必须在 `<Suspense>` 里读取（否则开发时出现 `instant-shell-url-data` 提示）；新页面照这个写法。
 - 字形图片用原生 `<img loading="lazy">`，直接从 R2 加载。字体：Noto Serif JP / Noto Sans JP（next/font，按 unicode-range 分片）；罕用字回退到读者本机的 Noto CJK、BabelStone Han、花園明朝（站点不下发这些字体）。
+
+## AI 入口
+
+| 地址 | 内容 |
+|---|---|
+| `/api/mcp` | MCP（POST；GET/DELETE 对旧协议返回 405）。6 个 `hng_*` 工具，说明写在 `INSTRUCTIONS` |
+| `/search/{q}.md`、`/books.md`、`/books/{id}.md?page=N` | Markdown 视图；`/zh`、`/en` 前缀同样有效；页面 URL + `Accept: text/markdown` 也行 |
+| `/llms.txt`、`/llms-full.txt` | 给 AI 的站点索引 / 完整说明 |
+| `/sitemap.xml`、`/robots.txt` | sitemap（带语言备用链接），robots 指向 sitemap |
+| 页面内 | JSON-LD（`<script type="application/ld+json">`）；单字页和文献页的 `<link rel="alternate" type="text/markdown">` |
+
+- 改 `src/proxy.ts` 的 `matcher` 时注意：字符串里的 `\\.` 必须保留两个反斜杠（编译后才是 `\.`）。用 shell heredoc 写文件时反斜杠可能被吞掉，改完看 `.next/server/functions-config-manifest.json` 里的 regexp 确认。
 
 ## Next.js 16 注意事项
 

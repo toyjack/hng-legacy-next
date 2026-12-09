@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { useFormatter, useTranslations } from "next-intl";
 import { getTranslations } from "next-intl/server";
 import { getHngData } from "@/lib/hng/dataset";
-import { LICENSE, SOURCE_URL } from "@/lib/site";
+import { LICENSE_URL, SOURCE_URL } from "@/lib/site";
 
 const OLD_SITE = "https://search.hng-data.org/";
 
@@ -33,7 +33,15 @@ function About({ counts }: { counts: { books: number; headwords: number; glyphs:
       <h2>{t("sourceTitle")}</h2>
       <p>{t.rich("source", { link: (chunks) => <a href={SOURCE_URL}>{chunks}</a> })}</p>
       <h2>{t("licenseTitle")}</h2>
-      <p>{LICENSE ?? t("licenseUnknown")}</p>
+      <p>
+        {t.rich("license", {
+          link: (chunks) => (
+            <a href={LICENSE_URL} rel="license">
+              {chunks}
+            </a>
+          ),
+        })}
+      </p>
       <p className="mt-8 text-sm text-mute">{t.rich("oldSite", { link: (chunks) => <a href={OLD_SITE}>{chunks}</a> })}</p>
     </article>
   );

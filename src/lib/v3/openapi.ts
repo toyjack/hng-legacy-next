@@ -1,7 +1,7 @@
 /** OpenAPI 3.1 description of the v3 API, served at /api/v3/openapi.json. */
 import { BOOK_TYPES } from "@/lib/hng/types";
 import { DEFAULT_PER_PAGE, MAX_COMPARE_CHARS, MAX_PER_PAGE } from "@/lib/hng/results";
-import { ATTRIBUTION, SITE_URL, SOURCE_URL } from "@/lib/site";
+import { ATTRIBUTION, LICENSE, LICENSE_NAME, SITE_URL, SOURCE_URL } from "@/lib/site";
 
 const ref = (name: string) => ({ $ref: `#/components/schemas/${name}` });
 const str = { type: "string" } as const;
@@ -61,6 +61,8 @@ export const openapi = {
       "results are identical to the web GUI and the MCP server. Books are ordered chronologically by date_order, then fcode. " +
       `Data ${ATTRIBUTION}, ${SOURCE_URL}`,
     contact: { url: SITE_URL },
+    // The data license; responses carry it in meta.license / meta.license_url.
+    license: { name: `Data: ${LICENSE_NAME}`, identifier: LICENSE },
   },
   servers: [{ url: `${SITE_URL}/api/v3` }],
   paths: {
@@ -125,7 +127,8 @@ export const openapi = {
       Meta: obj({
         attribution: str,
         source_url: uri,
-        license: { type: ["string", "null"], description: "Not confirmed yet; null until it is." },
+        license: { type: "string", description: "SPDX id of the data license", examples: ["CC-BY-SA-4.0"] },
+        license_url: uri,
         dataset_generated_at: { type: "string", format: "date-time" },
       }),
       Error: obj({ error: obj({ code: { type: "string", enum: ["bad_request", "not_found"] }, message: str }) }),

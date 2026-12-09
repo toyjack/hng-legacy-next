@@ -77,11 +77,12 @@
     "century": "{century, selectordinal, one {#st} two {#nd} few {#rd} other {#th}} century",
     "none": "No glyphs found",
     "headwordMark": "Headword {n}",
-    "multiNote": "This character matches more than one headword (it is a headword and also a variant of another headword). The mark on each glyph shows which headword it belongs to.",
+    "multiNote": "“{char}” matches more than one headword ({entries}), so the glyphs of each are shown together. The character at the top right of a glyph is its headword.",
     "notFound": "“{char}” is not in the dataset.",
     "notFoundHint": "Enter one character that is recorded as a headword or a variant.",
     "imageAlt": "{entry} ({book} {num})",
-    "chiseTitle": "CHISE: {book} {num}"
+    "chiseTitle": "CHISE: {book} {num}",
+    "listSep": ", "
   },
   "compare": {
     "title": "Compare glyphs",
@@ -111,8 +112,8 @@
     "sourceTitle": "Source",
     "source": "Copyright in the data belongs to the 漢字字体規範史データセット保存会. See <link>www.hng-data.org</link> for the original data and details.",
     "licenseTitle": "Terms of use",
-    "licenseUnknown": "The licence terms are being confirmed. Please cite the source when you use the data.",
-    "oldSite": "Previous character search: <link>search.hng-data.org</link>"
+    "oldSite": "Previous character search: <link>search.hng-data.org</link>",
+    "license": "The data is available under the <link>Creative Commons Attribution-ShareAlike 4.0 International (CC BY-SA 4.0)</link> license. Credit the 漢字字体規範史データセット保存会 when you use it, and share adapted versions under the same license."
   },
   "apiDocs": {
     "title": "API",
@@ -127,13 +128,23 @@
     "eBookGlyphs": "Glyphs of a source (paginated)",
     "legacy": "The previous API (v1, v2) is still served unchanged.",
     "mcpTitle": "MCP server",
-    "mcpSoon": "An MCP server that lets AI assistants run the same searches is in preparation."
+    "mcpText": "A remote MCP server that lets AI assistants (such as Claude) run the same searches as the pages. No authentication is needed. Add this URL to your client (Streamable HTTP).",
+    "mcpTools": "Tools",
+    "tSearch": "Search one character (same results as the character page)",
+    "tCompare": "Compare characters (same results as the comparison page)",
+    "tBooks": "List of sources",
+    "tBook": "Source details",
+    "tBookGlyphs": "Glyphs of a source (paginated)",
+    "tImage": "Glyph image (so the AI can look at a form)",
+    "aiTitle": "llms.txt and Markdown",
+    "aiText": "Character, comparison and source pages return the same results as Markdown when .md is added to the URL. llms.txt describes the site."
   },
   "notFound": {
     "title": "Page not found",
     "text": "Check the address, or search."
   },
   "footer": {
-    "source": "Data source"
+    "source": "Data source",
+    "license": "License"
   }
 }

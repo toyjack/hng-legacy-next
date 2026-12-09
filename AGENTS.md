@@ -58,7 +58,7 @@ Upgrade reminders emitted by this project's installed Next.js CLI during `next d
 7. **密钥**：只放在 `.env`（已加入 .gitignore）或部署平台；不要提交、打印，也不要写进日志或文档。参考 `.env.example`。
 8. **外部写操作要先问**：Cloudflare 配置（`cf` CLI）、R2 上传和删除、部署、DNS，都要先得到负责人同意。
 9. **Git**：负责人自己提交和推送。agent 只在被明确要求时提交，不推送，不改写历史。
-10. **出处**：数据出处为「© 漢字字体規範史データセット保存会」。许可未确认，`license` 保持 `null`（`src/lib/site.ts`）。
+10. **出处与许可**：数据出处为「© 漢字字体規範史データセット保存会」，许可为 **CC BY-SA 4.0**。两者都只在 `src/lib/site.ts` 定义（`ATTRIBUTION`、`LICENSE`、`LICENSE_URL`），其他地方引用常量，不要写死。
 
 ## 代码约定
 

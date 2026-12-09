@@ -18,7 +18,8 @@
 ## 数据与内容
 
 - 没有运行时数据库：构建时由 TSV 生成 JSON。
-- 出处只标注「© 漢字字体規範史データセット保存会」并链接 https://www.hng-data.org/，`license` 暂时为 null（Q8）。
+- 出处标注「© 漢字字体規範史データセット保存会」并链接 https://www.hng-data.org/。
+- 数据许可：**CC BY-SA 4.0**（2026-12-09 负责人确定）。HNG 的 GitLab 仓库写的是「CC BY-SA 4.0 或 GPL v2+」，本站采用前者。v3 / MCP 的 `meta.license` 为 `CC-BY-SA-4.0`，并带 `license_url`；概要页、页脚、llms.txt、JSON-LD、Markdown 都标明（Q8）。
 - `01_khh` 的图片保存在 R2，但新系统任何入口都不得暴露。
 - v1 的时间戳固定为 `2026-12-08 00:00:00`。
 
@@ -56,6 +57,17 @@
 - 手机端：导航收进菜单按钮，检索框保留；首页页头不重复显示检索框。
 - Q7：命中多个见出し字时，字形右上角标出所属见出し字（见 `open-questions.md` 已解决）。
 - 组件直接用 `radix-ui`（目前只用 Popover），样式用 Tailwind；没有引入 shadcn 的代码生成器，需要更多组件时再按 shadcn 的写法加。
+
+## AI 入口（第 7 步，2026-12-09）
+
+- MCP：`/api/mcp`，Streamable HTTP、无状态、无认证、只读；用官方 TypeScript SDK **v2**（`@modelcontextprotocol/server`，`createMcpHandler`，`responseMode: "json"`），同时服务 2026-07 新协议和 2025 年的旧协议客户端。开放 CORS。
+- 工具名带 `hng_` 前缀（避免和其他服务器的工具重名）：`hng_search_character`、`hng_compare_characters`、`hng_list_books`、`hng_get_book`、`hng_get_book_glyphs`、`hng_get_glyph_image`。roadmap 原写的无前缀名称作废。
+- 工具结果：`structuredContent` = v3 响应的 `data`（同一 JSON）；文本部分 = 对应页面的 Markdown 视图（同一渲染函数），不另附 JSON 文本。错误用 `isError` + `[CODE] message`。`hng_search_character` 的 `view` 参数只影响文本的分组方式（同 GUI 的 `?view=date`）。
+- `hng_get_glyph_image` 只接受数据集里存在的（book_id, glyph_num），从 R2 取图后以 image content 返回。
+- Markdown 视图：`/search/{q}.md`、`/books.md`、`/books/{id}.md?page=N`（也接受 `/zh`、`/en` 前缀），或页面 URL + `Accept: text/markdown`（且不含 text/html）。标签用英文，数据值原样。由 proxy 改写到内部的 `/md/*` Route Handler。按 Accept 协商得到的 Markdown 用 `Cache-Control: private`，以免 CDN 把它当成页面缓存；`.md` 地址可以被 CDN 缓存。
+- llms.txt / llms-full.txt：英文；full 版附字段说明和全部书目。
+- JSON-LD：首页 `Dataset`，单字页 `DefinedTerm`，文献页 `Manuscript` / `Book` / `CreativeWork`；`Dataset` 的 `license` 为 CC BY-SA 4.0 的 URL。
+- sitemap：首页、`/books`、`/about`、`/api-docs`、63 本文献、全部见出し字（去重后约 4,500 个），每条带 ja/zh/en/x-default 备用语言链接；`lastModified` 用数据生成时间。异体字不单独列出。
 
 ## 检索语义
 

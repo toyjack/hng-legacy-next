@@ -77,11 +77,12 @@
     "century": "{century}世紀",
     "none": "字形がありません",
     "headwordMark": "見出し字 {n}",
-    "multiNote": "この字は複数の見出し字に当たります（見出し字であり、別の見出し字の異体字でもあります）。字形の右上の印が所属する見出し字です。",
+    "multiNote": "「{char}」は複数の見出し字（{entries}）に当たるため、それぞれの字形をまとめて表示しています。字形の右上の字が、その字形の見出し字です。",
     "notFound": "「{char}」は収録されていません。",
     "notFoundHint": "見出し字または異体字として登録されている一字を入力してください。",
     "imageAlt": "{entry}（{book} {num}）",
-    "chiseTitle": "CHISE: {book} {num}"
+    "chiseTitle": "CHISE: {book} {num}",
+    "listSep": "・"
   },
   "compare": {
     "title": "字形対比",
@@ -111,8 +112,8 @@
     "sourceTitle": "出典",
     "source": "データの著作権は漢字字体規範史データセット保存会に帰属します。原データと詳細は <link>www.hng-data.org</link> を参照してください。",
     "licenseTitle": "利用条件",
-    "licenseUnknown": "利用許諾の条件は現在確認中です。利用の際は出典を明記してください。",
-    "oldSite": "旧版の単字検索：<link>search.hng-data.org</link>"
+    "oldSite": "旧版の単字検索：<link>search.hng-data.org</link>",
+    "license": "データは<link>クリエイティブ・コモンズ 表示 - 継承 4.0 国際（CC BY-SA 4.0）</link>ライセンスで提供されています。利用の際は出典（漢字字体規範史データセット保存会）を明記してください。改変したものを公開する場合は、同じライセンスで公開してください。"
   },
   "apiDocs": {
     "title": "API",
@@ -127,13 +128,23 @@
     "eBookGlyphs": "文献の字形一覧（ページ分割）",
     "legacy": "旧版の API（v1・v2）も互換のまま提供しています。",
     "mcpTitle": "MCP サーバー",
-    "mcpSoon": "AI アシスタントから同じ検索を行うための MCP サーバーを準備中です。"
+    "mcpText": "AI アシスタント（Claude など）から画面と同じ検索を行うためのリモート MCP サーバーです。認証は不要です。クライアントに次の URL を登録してください（Streamable HTTP）。",
+    "mcpTools": "ツール",
+    "tSearch": "一字の検索（単字ページと同じ結果）",
+    "tCompare": "字形対比（対比ページと同じ結果）",
+    "tBooks": "文献一覧",
+    "tBook": "文献の詳細",
+    "tBookGlyphs": "文献の字形一覧（ページ分割）",
+    "tImage": "字形画像（AI が字形を見るため）",
+    "aiTitle": "llms.txt と Markdown 版",
+    "aiText": "単字・対比・文献のページは、URL の末尾に .md を付けると同じ結果を Markdown で返します。サイトの概要は llms.txt にあります。"
   },
   "notFound": {
     "title": "ページが見つかりません",
     "text": "URL を確認するか、検索してください。"
   },
   "footer": {
-    "source": "データ出典"
+    "source": "データ出典",
+    "license": "ライセンス"
   }
 }

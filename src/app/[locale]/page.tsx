@@ -1,4 +1,7 @@
 import { useFormatter, useTranslations } from "next-intl";
+import { getTranslations } from "next-intl/server";
+import { datasetJsonLd, type JsonLd as JsonLdData } from "@/lib/ai/jsonld";
+import { JsonLd } from "@/components/json-ld";
 import { getHngData } from "@/lib/hng/dataset";
 import { listBooks } from "@/lib/hng/results";
 import { BOOK_TYPES } from "@/lib/hng/types";
@@ -19,23 +22,27 @@ export default async function HomePage() {
     glyphs: data.meta.counts.glyphs,
   };
   // The citation example shows the data build date as its access date.
-  return <Home perType={perType} stats={stats} citeOn={data.meta.generated_at} />;
+  const jsonLd = datasetJsonLd(data, (await getTranslations("site"))("description"));
+  return <Home perType={perType} stats={stats} citeOn={data.meta.generated_at} jsonLd={jsonLd} />;
 }
 
 function Home({
   perType,
   stats,
   citeOn,
+  jsonLd,
 }: {
   perType: Record<string, number>;
   stats: { books: number; headwords: number; glyphs: number };
   citeOn: string;
+  jsonLd: JsonLdData;
 }) {
   const t = useTranslations();
   const format = useFormatter();
   const citeDate = format.dateTime(new Date(citeOn), { dateStyle: "long", timeZone: "Asia/Tokyo" });
   return (
     <>
+      <JsonLd data={jsonLd} />
       <section className="mx-auto mt-3 max-w-[760px] text-center">
         <p className="font-serif text-[clamp(24px,3.4vw,36px)] leading-tight font-semibold tracking-[0.06em]" lang="ja">
           {t("site.name")}
@@ -104,7 +111,7 @@ function Home({
               <Link href="/api-docs#mcp">{t("home.devMcp")}</Link>
             </li>
             <li>
-              <Link href="/api-docs">{t("home.devLlms")}</Link>
+              <Link href="/api-docs#ai">{t("home.devLlms")}</Link>
             </li>
           </ul>
         </section>

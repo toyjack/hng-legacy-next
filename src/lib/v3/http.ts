@@ -6,7 +6,7 @@
 import { BOOK_TYPES, type BookType } from "@/lib/hng/types";
 import type { Filters } from "@/lib/hng/results";
 import type { HngData } from "@/lib/hng/dataset";
-import { ATTRIBUTION, LICENSE, SOURCE_URL } from "@/lib/site";
+import { ATTRIBUTION, LICENSE, LICENSE_URL, SOURCE_URL } from "@/lib/site";
 
 export const CORS_HEADERS = {
   "Access-Control-Allow-Origin": "*",
@@ -20,12 +20,14 @@ const CACHE = "public, max-age=3600, s-maxage=86400, stale-while-revalidate=6048
 export interface Meta {
   attribution: string;
   source_url: string;
-  license: string | null;
+  /** SPDX id of the data license */
+  license: string;
+  license_url: string;
   dataset_generated_at: string;
 }
 
 export function meta(data: HngData): Meta {
-  return { attribution: ATTRIBUTION, source_url: SOURCE_URL, license: LICENSE, dataset_generated_at: data.meta.generated_at };
+  return { attribution: ATTRIBUTION, source_url: SOURCE_URL, license: LICENSE, license_url: LICENSE_URL, dataset_generated_at: data.meta.generated_at };
 }
 
 export function v3Json(data: HngData, body: unknown, init: { status?: number } = {}): Response {

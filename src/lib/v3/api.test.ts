@@ -1,26 +1,15 @@
 import { describe, expect, test } from "bun:test";
-import Ajv2020 from "ajv/dist/2020";
-import addFormats from "ajv-formats";
 import { getHngData } from "@/lib/hng/dataset";
 import { compareCharacters, getCharacterResult } from "@/lib/hng/results";
 import * as api from "./api";
-import { openapi } from "./openapi";
+import { conformsTo, type V3Path } from "./conforms";
 
 const data = await getHngData();
 const base = "https://hng-next.kojisho.com/api/v3";
 
-const ajv = new Ajv2020({ strict: false, allErrors: true });
-addFormats(ajv);
-ajv.addSchema({ $id: "openapi", components: openapi.components });
-
 /** Validate a body against the documented schema of a path's status code. */
-function conforms(path: keyof typeof openapi.paths, status: string, body: unknown) {
-  const responses = openapi.paths[path].get.responses as Record<string, { content: { "application/json": { schema: unknown } } }>;
-  const schema = JSON.parse(JSON.stringify(responses[status]!.content["application/json"].schema).replaceAll('"#/components', '"openapi#/components'));
-  const validate = ajv.compile(schema);
-  const ok = validate(body);
-  if (!ok) console.error(JSON.stringify(validate.errors?.slice(0, 5), null, 2));
-  expect(ok).toBe(true);
+function conforms(path: V3Path, status: string, body: unknown) {
+  expect(conformsTo(path, status, body)).toBe(true);
 }
 
 async function call(fn: (d: typeof data, r: Request) => Promise<Response>, path: string) {
@@ -35,7 +24,7 @@ describe("v3 conventions", () => {
     expect(res.headers.get("access-control-allow-origin")).toBe("*");
     expect(res.headers.get("content-type")).toBe("application/json; charset=utf-8");
     expect(res.headers.get("cache-control")).toContain("s-maxage=");
-    expect(body.meta).toMatchObject({ attribution: "© 漢字字体規範史データセット保存会", source_url: "https://www.hng-data.org/", license: null });
+    expect(body.meta).toMatchObject({ attribution: "© 漢字字体規範史データセット保存会", source_url: "https://www.hng-data.org/", license: "CC-BY-SA-4.0", license_url: "https://creativecommons.org/licenses/by-sa/4.0/" });
   });
 });
 

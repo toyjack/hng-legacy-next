@@ -8,6 +8,8 @@ import { DEFAULT_PER_PAGE, getBook, getBookGlyphs, listBooks, type BookDetail } 
 import { Link } from "@/i18n/navigation";
 import { GlyphTile } from "@/components/glyph";
 import { TypeTag } from "@/components/type-tag";
+import { JsonLd } from "@/components/json-ld";
+import { bookJsonLd } from "@/lib/ai/jsonld";
 
 export async function generateStaticParams() {
   return listBooks(await getHngData()).map((b) => ({ id: b.id }));
@@ -23,7 +25,10 @@ async function load(params: Promise<{ id: string }>) {
 export async function generateMetadata({ params }: PageProps<"/[locale]/books/[id]">): Promise<Metadata> {
   const book = await load(params);
   const t = await getTranslations("book");
-  return { title: t("quote", { name: book.name }) };
+  return {
+    title: t("quote", { name: book.name }),
+    alternates: { types: { "text/markdown": `/books/${encodeURIComponent(book.id)}.md` } },
+  };
 }
 
 // params / searchParams are URL data: read them inside Suspense so links share one prefetched shell.
@@ -45,6 +50,7 @@ async function BookContent({
   const book = await load(params);
   return (
     <>
+      <JsonLd data={bookJsonLd(book)} />
       <BookHeader book={book} />
       {/* Page number comes from ?page=, so the glyph grid streams separately. */}
       <Suspense fallback={<div className="min-h-[50vh]" aria-busy="true" />}>

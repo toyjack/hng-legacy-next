@@ -77,11 +77,12 @@
     "century": "{century}世纪",
     "none": "没有字形",
     "headwordMark": "字头 {n}",
-    "multiNote": "此字对应多个字头（既是字头，又是另一字头的异体）。字形右上角的标记表示其所属字头。",
+    "multiNote": "「{char}」对应多个字头（{entries}），这里合并显示各字头的字形。字形右上角的字表示该字形所属的字头。",
     "notFound": "未收录「{char}」。",
     "notFoundHint": "请输入一个作为字头或异体字收录的汉字。",
     "imageAlt": "{entry}（{book} {num}）",
-    "chiseTitle": "CHISE：{book} {num}"
+    "chiseTitle": "CHISE：{book} {num}",
+    "listSep": "、"
   },
   "compare": {
     "title": "字形对比",
@@ -111,8 +112,8 @@
     "sourceTitle": "出处",
     "source": "数据著作权归漢字字体規範史データセット保存会所有。原始数据与详细信息请见 <link>www.hng-data.org</link>。",
     "licenseTitle": "使用条件",
-    "licenseUnknown": "数据的使用许可条件正在确认中。使用时请注明出处。",
-    "oldSite": "旧版单字检索：<link>search.hng-data.org</link>"
+    "oldSite": "旧版单字检索：<link>search.hng-data.org</link>",
+    "license": "数据以<link>知识共享 署名—相同方式共享 4.0 国际（CC BY-SA 4.0）</link>许可协议提供。使用时请注明出处（漢字字体規範史データセット保存会）；发布改编后的作品时，须采用相同的许可协议。"
   },
   "apiDocs": {
     "title": "API",
@@ -127,13 +128,23 @@
     "eBookGlyphs": "文献的字形列表（分页）",
     "legacy": "旧版 API（v1、v2）仍保持兼容提供。",
     "mcpTitle": "MCP 服务器",
-    "mcpSoon": "供 AI 助手进行相同检索的 MCP 服务器正在准备中。"
+    "mcpText": "供 AI 助手（如 Claude）进行与网页相同检索的远程 MCP 服务器，无需认证。请在客户端中添加以下 URL（Streamable HTTP）。",
+    "mcpTools": "工具",
+    "tSearch": "单字检索（与单字页结果相同）",
+    "tCompare": "字形对比（与对比页结果相同）",
+    "tBooks": "文献列表",
+    "tBook": "文献详情",
+    "tBookGlyphs": "文献的字形列表（分页）",
+    "tImage": "字形图片（供 AI 查看字形）",
+    "aiTitle": "llms.txt 与 Markdown 版",
+    "aiText": "单字、对比和文献页面的 URL 末尾加上 .md，即以 Markdown 返回相同的结果。网站概要见 llms.txt。"
   },
   "notFound": {
     "title": "页面不存在",
     "text": "请检查网址，或直接检索。"
   },
   "footer": {
-    "source": "数据出处"
+    "source": "数据出处",
+    "license": "许可"
   }
 }

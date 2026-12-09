@@ -9,8 +9,8 @@
 | — | 全量 QA（2026-12-09） | ✅ 生产构建已验证；数据问题记入 `open-questions.md` |
 | 5 | UI 原型：首页、单字页（分组 / 时间轴）、多字对比、文献列表 / 详情 | ✅ 2026-12-09 定稿，存档 `docs/design/ui-prototype.html` |
 | 6 | 前端：单字页 → 多字对比 → 文献浏览 → i18n → about / API 文档页 | ✅ 生产构建通过；统计（GA4 / Vercel Analytics）留到第 8 步部署时定 |
-| 7 | **MCP 服务器**（`/api/mcp`，与 GUI 一致性测试）；llms.txt、Markdown 视图、JSON-LD、sitemap | ⏭ 下一步 |
-| 8 | Vercel 预览 → parity + E2E + MCP 检查 → 绑定 `hng-next.kojisho.com` | |
+| 7 | MCP 服务器（`/api/mcp`，与 GUI 一致性测试）；llms.txt、Markdown 视图、JSON-LD、sitemap | ✅ 全部见出し字 MCP = 视图模型 = v3 = Markdown |
+| 8 | **Vercel 预览 → parity + E2E + MCP 检查 → 绑定 `hng-next.kojisho.com`** | ⏭ 下一步 |
 
 ## 第 5–8 步要点
 
@@ -28,13 +28,17 @@
 - 统计：旧版用的 UA 已停止服务，改用 GA4 或 Vercel Analytics（到时确认）。
 
 **MCP 工具**
-- `search_character`、`compare_characters`、`list_books`、`get_book`、`get_book_glyphs`、`get_glyph_image`。
-- 输出 `structuredContent`，字段与 v3 相同，并附简短文本摘要。
+- `hng_search_character`、`hng_compare_characters`、`hng_list_books`、`hng_get_book`、`hng_get_book_glyphs`、`hng_get_glyph_image`（加了 `hng_` 前缀，见 `decisions.md`）。
+- 输出 `structuredContent`，字段与 v3 相同；文本部分是对应页面的 Markdown 视图。
 - 只读，全部标注 `readOnlyHint`。
 - 测试断言 MCP 输出 = v3 输出 = 视图模型。
 
+**第 8 步要检查的**
+- Vercel 上的限流（Firewall，`/api/*`，60 次/分）和统计（GA4 或 Vercel Analytics）。
+- 部署后用 MCP Inspector 连 `https://…/api/mcp`，再在 Claude 里加为自定义连接器试用；用 Rich Results Test 检查 JSON-LD。
+- CDN 是否尊重 Markdown 响应的 `Cache-Control: private`（按 Accept 协商时）。
+
 ## 后续版本（不在第一版）
 
-- 补上许可（Q8，等 gitlab.hng-data.org 恢复）。
-- 数据集下载：`/data/hng-{version}.json|csv` 附 sha256，前提是许可已确认。
+- 数据集下载：`/data/hng-{version}.json|csv` 附 sha256，许可已定为 CC BY-SA 4.0（下载包里要附许可说明和出处）。
 - Claude 插件 / Skill（MCP + 「HNG 字形研究」Skill），登记到 MCP Registry。

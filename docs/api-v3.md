@@ -16,7 +16,7 @@
 
 ## 约定
 
-- 成功：`{ "data": …, "meta": { attribution, source_url, license, dataset_generated_at } }`。
+- 成功：`{ "data": …, "meta": { attribution, source_url, license, license_url, dataset_generated_at } }`（`license` 为 SPDX id `CC-BY-SA-4.0`）。
 - 错误：`{ "error": { "code": "bad_request" | "not_found", "message": "…" } }`，状态码 400 / 404。
 - CORS 对所有来源开放（`*`），支持 OPTIONS 预检。
 - 缓存：`public, max-age=3600, s-maxage=86400, stale-while-revalidate=604800`（数据只在部署时变化）。

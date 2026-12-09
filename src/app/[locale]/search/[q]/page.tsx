@@ -21,6 +21,8 @@ import { BookColumn, GlyphTile, type HeadwordMarks } from "@/components/glyph";
 import { TypeTag, typeColor } from "@/components/type-tag";
 import { ViewSwitch, ViewSwitchFrame } from "@/components/view-switch";
 import { SearchForm } from "@/components/search-form";
+import { JsonLd } from "@/components/json-ld";
+import { characterJsonLd } from "@/lib/ai/jsonld";
 
 // Sample params for build-time validation; every other query renders on first request and is then cached.
 export function generateStaticParams() {
@@ -47,7 +49,11 @@ export async function generateMetadata({ params }: PageProps<"/[locale]/search/[
   const chars = await parse(params);
   const t = await getTranslations("compare");
   const shown = chars.slice(0, MAX_COMPARE_CHARS).join("");
-  return { title: chars.length === 1 ? shown : `${t("title")}：${shown}` };
+  return {
+    title: chars.length === 1 ? shown : `${t("title")}：${shown}`,
+    // Markdown view of the same result, for AI readers (see src/lib/ai/markdown-views.ts).
+    alternates: { types: { "text/markdown": `/search/${encodeURIComponent(shown)}.md` } },
+  };
 }
 
 // params are URL data: read them inside Suspense so every /search link shares one prefetched shell.
@@ -84,6 +90,7 @@ function CharacterView({ result }: { result: CharacterResult }) {
   const byType = groupByType(result.books);
   return (
     <>
+      <JsonLd data={characterJsonLd(result)} />
       <h1 className="sr-only">{result.char}</h1>
       <div className="mb-[18px] flex flex-wrap gap-3.5">
         {result.headwords.map((h, i) => (
@@ -127,7 +134,11 @@ function CharacterView({ result }: { result: CharacterResult }) {
           </div>
         ))}
       </div>
-      {multi && <p className="mb-5 rounded-md bg-tint px-3 py-2 text-[13px]">{t("multiNote")}</p>}
+      {multi && (
+        <p className="-mt-2 mb-5 text-[13px] text-mute">
+          {t("multiNote", { char: result.char, entries: result.headwords.map((h) => h.entry).join(t("listSep")) })}
+        </p>
+      )}
 
       <div className="mt-1 mb-3.5 flex flex-wrap items-baseline gap-x-[18px] gap-y-1.5">
         {(
