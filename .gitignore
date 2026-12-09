@@ -45,3 +45,7 @@ next-env.d.ts
 /src/generated/
 /parity-report*.json
 /.upload-progress.txt
+
+# Playwright
+/test-results/
+/playwright-report/

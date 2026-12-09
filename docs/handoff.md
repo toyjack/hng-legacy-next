@@ -13,11 +13,11 @@
 
 ## 当前状态
 
-- **阶段**：roadmap 第 1–7 步已完成；下一步是第 8 步（Vercel 部署）。
-- **最近一次提交**：第 7 步（MCP、AI 入口、CC BY-SA 4.0 许可、多字头提示改为灰色小字）已提交，工作区干净。本地有 8 个提交未推送（推送由负责人自己做）。
-- **进行中**：无。第 7 步已验证：`test`（139 个）、`typecheck`、`lint`、`build` 全部通过；在 dev server 上用真实 HTTP 调过 MCP（新旧两种协议都通，取图从 R2 实际取到 PNG），`.md` 视图、Accept 协商、llms.txt、sitemap、robots、JSON-LD 都看过。
-- **下一步**：第 8 步。部署到 Vercel 预览（要负责人同意）→ parity + E2E + MCP Inspector / Claude 连接器试用 → 绑定 `hng-next.kojisho.com`。同时定：限流（Vercel Firewall `/api/*`）、统计（GA4 或 Vercel Analytics）。要点见 `roadmap.md`「第 8 步要检查的」。
-- **没做 / 留着的**：E2E（Playwright）还没写，放在第 8 步；罕用字只在 CSS 里回退到读者本机字体；`public/` 里还留着模板自带的 svg（没被引用）。
+- **阶段**：roadmap 第 1–7 步已完成；第 8 步（Vercel 部署）进行中。
+- **最近一次提交**：第 8 步准备（GA4 标准 gtag 片段、Playwright E2E、部署文档）已提交并推送到 `origin/main`（负责人要求推送）。
+- **进行中**：等负责人（1）推送到 GitHub 并在 Vercel 导入项目；（2）设置环境变量和 Deployment Protection；（3）提供 GA4 衡量 ID（只放 Production）。都写在 `operations.md`「部署」。E2E 在本地 dev server 上 13/13 通过（连跑两次）。
+- **下一步**：拿到预览地址后，对它跑 `BASE_URL=… bun run e2e`、`bun run parity -- --next …`、MCP Inspector；通过后负责人绑定 `hng-next.kojisho.com`（Cloudflare CNAME，DNS only）。限流在绑定前再定。
+- **没做 / 留着的**：罕用字只在 CSS 里回退到读者本机字体；`public/` 里还留着模板自带的 svg（没被引用）。
 - **等负责人处理**：`open-questions.md` Q1–Q6，都不阻塞第 8 步。Q8 已解决：许可为 CC BY-SA 4.0。
 - **环境备忘**：
   - dev server：`bun run dev`（端口 3000）。Claude Code 的预览配置在上一级目录 `../.claude/launch.json`（名称 `next-dev`）。
@@ -26,6 +26,11 @@
   - `cf` CLI 已在本机认证。外部写操作要先问负责人。
 
 ## 会话日志
+
+### 2026-12-09（晚）· Claude Code（Opus 5.5）
+- 第 8 步开始。负责人决定：Vercel 用 GitHub 集成；统计用 GA4；预览阶段不设限流。
+- 加了 GA4（`NEXT_PUBLIC_GA_ID` 为空时不加载）和 Playwright E2E（13 项，只读，可对任意 `BASE_URL` 跑）；`operations.md` 写了负责人要做的部署步骤。
+- E2E 的语言切换用例一开始因为在 hydration 前操作而失败，改为等 networkidle；实际功能正常。
 
 ### 2026-12-09（傍晚）· Claude Code（Opus 5.5）
 - 第 7 步：MCP 服务器（SDK v2，`/api/mcp`，6 个 `hng_*` 工具）。`structuredContent` = v3 `data`，文本 = 页面的 Markdown 视图；测试对全部见出し字逐个比对 MCP = 视图模型 = v3 = Markdown。

@@ -40,8 +40,33 @@
 
 本机已安装并完成认证。用 `cf cli search "<操作描述>"` 查找命令，查询里**不要写域名、ID 等可识别信息**；具体用法用 `<命令> --help` 查看。
 
-## 部署（计划）
+## 部署（Vercel，GitHub 集成）
 
-- Vercel：项目根目录 `hng-legacy-next`；`bun run build` 会先生成数据；设置 `SITE_URL`、`NEXT_PUBLIC_IMAGE_BASE`。
-- 限流：Vercel Firewall 对 `/api/*` 设置 60 次/分钟（与旧系统相同）。
+由负责人操作的部分（agent 不碰账号和 DNS）：
+
+1. `git push`（GitHub：`toyjack/hng-legacy-next`，分支 `main`）。
+2. Vercel → Add New → Project → 导入这个仓库。框架自动识别为 Next.js；有 `bun.lock`，安装用 Bun；构建命令用默认（`package.json` 的 `build` = `bun run data && next build`，数据在构建时生成，`src/generated/` 不入库）。根目录就是仓库根。
+3. 环境变量：
+
+   | 变量 | Production | Preview | 说明 |
+   |---|---|---|---|
+   | `SITE_URL` | `https://hng-next.kojisho.com` | 不设（默认同上） | 所有生成的绝对 URL（v3、MCP、sitemap、llms.txt、JSON-LD） |
+   | `NEXT_PUBLIC_IMAGE_BASE` | 不设（默认 `https://hng-img.kojisho.com`） | 同左 | |
+   | `NEXT_PUBLIC_GA_ID` | GA4 衡量 ID（`G-…`） | **不设** | 预览不计入统计；构建时内联，改了要重新部署 |
+
+4. Deployment Protection：Vercel 默认给预览部署加登录保护，外部检查（curl、E2E、parity、MCP Inspector）会得到 401。二选一：预览时关掉保护；或开「Protection Bypass for Automation」，把 token 放进本机 `.env`（`VERCEL_BYPASS_TOKEN`，不要发到聊天里）。
+5. 预览地址出来后交给 agent 做检查（见下）。全部通过后再绑定域名：Vercel 项目 → Domains → `hng-next.kojisho.com`，按提示在 Cloudflare 加 CNAME（**DNS only，不开代理**，否则 Vercel 签不了证书）。
+
+预览 / 上线后的检查（agent 可以做，都是只读请求）：
+
+- `BASE_URL=https://<预览地址> bun run e2e`：GUI 流程、旧 URL、`/image` 重定向、`01_khh` 不暴露、v2 CORS/400、v3、Markdown、llms.txt、sitemap、MCP。
+- `bun run parity -- --next https://<预览地址>`：抽样比对新旧 v1/v2（约 3–4 分钟）。
+- MCP：`bunx @modelcontextprotocol/inspector` 连 `https://<地址>/api/mcp`；再在 Claude 里加为自定义连接器试用。
+- JSON-LD：Rich Results Test / Schema Markup Validator。
+- 确认按 Accept 协商的 Markdown 响应带 `Cache-Control: private`（E2E 已覆盖）。
+
+其他：
+
+- 限流：预览阶段不设。绑定正式域名前再定（计划：Vercel Firewall 对 `/api/*` 60 次/分钟，与旧系统相同）。
+- 统计：GA4。标准 gtag.js 片段由 `src/components/google-analytics.tsx` 直接写进服务端 HTML 的 `<head>`（`NEXT_PUBLIC_GA_ID` 为空时不输出）。不用 `@next/third-parties`：它在 hydration 后才注入脚本，HTML 里没有 `<script src=…gtag/js>`，GA 的「测试安装」检测不到。
 - Coolify 备选：`output: "standalone"` + Docker；应用无状态，可以直接迁移。

@@ -10,7 +10,7 @@
 | 5 | UI 原型：首页、单字页（分组 / 时间轴）、多字对比、文献列表 / 详情 | ✅ 2026-12-09 定稿，存档 `docs/design/ui-prototype.html` |
 | 6 | 前端：单字页 → 多字对比 → 文献浏览 → i18n → about / API 文档页 | ✅ 生产构建通过；统计（GA4 / Vercel Analytics）留到第 8 步部署时定 |
 | 7 | MCP 服务器（`/api/mcp`，与 GUI 一致性测试）；llms.txt、Markdown 视图、JSON-LD、sitemap | ✅ 全部见出し字 MCP = 视图模型 = v3 = Markdown |
-| 8 | **Vercel 预览 → parity + E2E + MCP 检查 → 绑定 `hng-next.kojisho.com`** | ⏭ 下一步 |
+| 8 | **Vercel 预览 → parity + E2E + MCP 检查 → 绑定 `hng-next.kojisho.com`** | ⏭ 进行中：GA4、E2E（13 项，本地通过）已就绪；等负责人推送并在 Vercel 导入（步骤见 `operations.md`） |
 
 ## 第 5–8 步要点
 

@@ -42,6 +42,7 @@ Upgrade reminders emitted by this project's installed Next.js CLI during `next d
 | `bun run test` | 生成数据 + 全部单元 / 契约测试（`bun test`） |
 | `bun run typecheck` / `bun run lint` | tsc / eslint |
 | `bun run parity -- --next http://localhost:3000` | 抽样比对新旧 v1/v2（会请求旧生产环境，耗时约 3–4 分钟，非必要不跑） |
+| `bun run e2e` | Playwright E2E（只读），默认对 `http://localhost:3000`；对部署跑：`BASE_URL=https://… bun run e2e`。首次需 `bunx playwright install chromium` |
 | `bun run handoff [--verify]` | 交接简报：当前状态 / 下一步 / 待决问题 / git |
 | `bun run image-report -- --images <dir>` | 重新生成 `docs/data-issues/image-mismatch.md` |
 

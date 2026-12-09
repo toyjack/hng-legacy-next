@@ -27,7 +27,8 @@
 
 - 新域名 `hng-next.kojisho.com`；旧域名 `search.hng-data.org` 本期不切换。
 - 图片放在 Cloudflare R2 存储桶 `hng-glyphs`，域名 `hng-img.kojisho.com`；不另设备份桶。
-- 先部署到 Vercel，流量大时迁到自建 Coolify。
+- 先部署到 Vercel，流量大时迁到自建 Coolify。Vercel 用 GitHub 集成（负责人推送、导入；每次推送自动生成预览）。
+- 统计用 **GA4**（`NEXT_PUBLIC_GA_ID`，只在 Production 设置）。限流预览阶段不设，绑定正式域名前再定（2026-12-09）。
 
 ## 技术栈
 
