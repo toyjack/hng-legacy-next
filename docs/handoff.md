@@ -14,11 +14,8 @@
 ## 当前状态
 
 - **阶段**：roadmap 第 1–6 步已完成（第 5 步原型 2026-12-09 定稿，第 6 步前端已实现）；下一步是第 7 步。
-- **最近一次提交**：`a6c647f`。**第 5、6 步的改动全部未提交**：
-  - 新增：`src/app/[locale]/`、`src/components/`、`src/i18n/`、`src/messages/`、`src/proxy.ts`、`src/app/icon.svg`、`src/app/robots.ts`、`docs/design/ui-prototype.html`；
-  - 删除：`src/app/layout.tsx`、`page.tsx`、`favicon.ico`（模板自带）；
-  - 修改：`next.config.ts`（next-intl 插件）、`globals.css`、`package.json` / `bun.lock`（next-intl、radix-ui、lucide-react、clsx、tailwind-merge）和文档。
-  - 本地另有 4 个提交未推送（推送由负责人自己做）。
+- **最近一次提交**：第 5 步原型 `ee72f6f`、第 6 步前端 `6672711`，工作区干净。
+  - 本地共有 7 个提交未推送（推送由负责人自己做）。
 - **进行中**：无。第 6 步已验证：`test`（96 个）、`typecheck`、`lint`、`build` 全部通过；在 dev server 上看过首页、单字页（两种视图、Q7 标注）、对比页、文献一览（筛选）、文献详情（分页）、404，以及 zh/en 和手机宽度。v1/v2/v3 和 `/image` 不经过 proxy，状态码和 CORS 头没有变。
 - **下一步**：第 7 步，MCP 服务器（`/api/mcp`）和一致性测试；然后是 llms.txt、Markdown 视图（`/search/京.md`）、JSON-LD、sitemap（同时在 `robots.ts` 里加 sitemap）。注意 proxy 的 matcher 会排除带扩展名的路径，`.md` 路由要写在 `[locale]` 之外，或者调整 matcher。
 - **没做 / 留着的**：统计（GA4 或 Vercel Analytics）等第 8 步部署时再定；罕用字只在 CSS 里回退到读者本机字体，站点不下发 BabelStone Han；`public/` 里还留着模板自带的 svg（没被引用）。
