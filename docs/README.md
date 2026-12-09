@@ -12,5 +12,6 @@
 | [handoff.md](handoff.md) | **每个会话开始和结束时**。当前状态 + 会话日志（`bun run handoff` 会读取它） |
 | [open-questions.md](open-questions.md) | 待负责人判断的数据问题，不要自行修复 |
 | [data-issues/image-mismatch.md](data-issues/image-mismatch.md) | 生成的图片与数据行对照表 |
+| [design/ui-prototype.html](design/ui-prototype.html) | 第 5 步定稿的界面原型（用浏览器直接打开；字形图片未附带） |
 
 Agent 的工作规则写在仓库根目录的 [`AGENTS.md`](../AGENTS.md)。
