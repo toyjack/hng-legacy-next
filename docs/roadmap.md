@@ -10,7 +10,8 @@
 | 5 | UI 原型：首页、单字页（分组 / 时间轴）、多字对比、文献列表 / 详情 | ✅ 2026-12-09 定稿，存档 `docs/design/ui-prototype.html` |
 | 6 | 前端：单字页 → 多字对比 → 文献浏览 → i18n → about / API 文档页 | ✅ 生产构建通过；统计（GA4 / Vercel Analytics）留到第 8 步部署时定 |
 | 7 | MCP 服务器（`/api/mcp`，与 GUI 一致性测试）；llms.txt、Markdown 视图、JSON-LD、sitemap | ✅ 全部见出し字 MCP = 视图模型 = v3 = Markdown |
-| 8 | **Vercel 预览 → parity + E2E + MCP 检查 → 绑定 `hng-next.kojisho.com`** | ⏭ 进行中：GA4、E2E（13 项，本地通过）已就绪；等负责人推送并在 Vercel 导入（步骤见 `operations.md`） |
+| 8 | Vercel 部署 → parity + E2E + MCP 检查 → 绑定 `hng-next.kojisho.com` | ✅ 2026-12-10 上线：E2E 14/14、parity 0 差异（182 项）、Claude 连接器可用、JSON-LD 通过验证 |
+| — | **上线后的待办** | ⏭ 见 [`todo.md`](todo.md) |
 
 ## 第 5–8 步要点
 
@@ -40,5 +41,4 @@
 
 ## 后续版本（不在第一版）
 
-- 数据集下载：`/data/hng-{version}.json|csv` 附 sha256，许可已定为 CC BY-SA 4.0（下载包里要附许可说明和出处）。
-- Claude 插件 / Skill（MCP + 「HNG 字形研究」Skill），登记到 MCP Registry。
+已移到 [`todo.md`](todo.md)（数据集下载、Claude 插件 / Skill、限流、旧域名切换等）。

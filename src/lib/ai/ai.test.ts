@@ -95,7 +95,8 @@ describe("JSON-LD", () => {
     expect(ds.license).toBe("https://creativecommons.org/licenses/by-sa/4.0/");
     expect(characterJsonLd(getCharacterResult(data, "京"))).toMatchObject({ "@type": "DefinedTerm", name: "京", url: `${SITE_URL}/search/${enc("京")}` });
     const kyu = getBook(data, listBooks(data).find((b) => b.type === "CM")!.id)!;
-    expect(bookJsonLd(kyu)["@type"]).toBe("Manuscript");
+    const ld = bookJsonLd(kyu);
+    expect(ld["@type"]).toEqual(kyu.holder ? ["Manuscript", "ArchiveComponent"] : "Manuscript");
   });
   test("cannot break out of the script element", () => {
     expect(serializeJsonLd({ name: "</script><script>alert(1)</script>" })).not.toContain("<");

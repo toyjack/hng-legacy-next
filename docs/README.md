@@ -4,6 +4,7 @@
 |---|---|
 | [decisions.md](decisions.md) | 开始任何工作前。已确定、不要重新讨论的决定 |
 | [roadmap.md](roadmap.md) | 想知道现在做到哪一步、下一步做什么 |
+| [todo.md](todo.md) | 上线后的待办：限流、旧域名切换、数据集下载、插件等 |
 | [architecture.md](architecture.md) | 改代码前。分层、目录、两种匹配模式、一致性机制 |
 | [data.md](data.md) | 涉及数据字段、排序、图片时 |
 | [legacy-api.md](legacy-api.md) | 动 `src/lib/legacy/` 或 v1/v2 路由时（原则上不动） |

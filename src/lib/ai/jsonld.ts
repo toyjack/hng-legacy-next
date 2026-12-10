@@ -53,7 +53,8 @@ export function bookJsonLd(b: BookDetail): JsonLd {
   const kind = b.type === "CM" || b.type === "JM" ? "Manuscript" : b.type === "CP" || b.type === "JP" ? "Book" : "CreativeWork";
   return {
     "@context": "https://schema.org",
-    "@type": kind,
+    // holdingArchive is defined on ArchiveComponent, so a held item carries both types.
+    "@type": b.holder ? [kind, "ArchiveComponent"] : kind,
     name: b.name,
     alternateName: b.short_name,
     identifier: b.id,

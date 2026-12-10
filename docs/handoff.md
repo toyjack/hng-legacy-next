@@ -13,12 +13,13 @@
 
 ## 当前状态
 
-- **阶段**：roadmap 第 1–7 步已完成；第 8 步（Vercel 部署）进行中。
-- **最近一次提交**：第 8 步准备（GA4 标准 gtag 片段、Playwright E2E、部署文档）已提交并推送到 `origin/main`（负责人要求推送）。
-- **进行中**：等负责人（1）推送到 GitHub 并在 Vercel 导入项目；（2）设置环境变量和 Deployment Protection；（3）提供 GA4 衡量 ID（只放 Production）。都写在 `operations.md`「部署」。E2E 在本地 dev server 上 13/13 通过（连跑两次）。
-- **下一步**：拿到预览地址后，对它跑 `BASE_URL=… bun run e2e`、`bun run parity -- --next …`、MCP Inspector；通过后负责人绑定 `hng-next.kojisho.com`（Cloudflare CNAME，DNS only）。限流在绑定前再定。
-- **没做 / 留着的**：罕用字只在 CSS 里回退到读者本机字体；`public/` 里还留着模板自带的 svg（没被引用）。
-- **等负责人处理**：`open-questions.md` Q1–Q6，都不阻塞第 8 步。Q8 已解决：许可为 CC BY-SA 4.0。
+- **阶段**：roadmap 第 1–8 步全部完成，第一版 2026-12-10 在 `https://hng-next.kojisho.com` 上线（Vercel，GitHub 集成：推送 `main` 即部署生产）。
+- **最近一次提交**：第 8 步收尾（GTM 标准片段、JSON-LD `ArchiveComponent`、`todo.md`、文档）已提交并推送，工作区干净。
+- **进行中**：无。
+- **下一步**：负责人从 [`todo.md`](todo.md) 里选。候选：数据集下载、Claude 插件 / Skill、数据问题 Q1–Q6。限流和旧域名切换暂不做。
+- **上线后验证**：线上 E2E 14/14（`BASE_URL=https://hng-next.kojisho.com bun run e2e`）、parity 182 项 0 差异、Claude 自定义连接器可用、首页 Dataset 通过 Rich Results Test、单字页 DefinedTerm 通过 Schema Markup Validator（文献页的 `holdingArchive` 警告已修，待部署后复查）。
+- **没做 / 留着的**：全部记在 `todo.md`。
+- **等负责人处理**：`open-questions.md` Q1–Q6。
 - **环境备忘**：
   - dev server：`bun run dev`（端口 3000）。Claude Code 的预览配置在上一级目录 `../.claude/launch.json`（名称 `next-dev`）。
   - 本地试 MCP：`http://localhost:3000/api/mcp`（可用 `@modelcontextprotocol/client` 写个小脚本，或 MCP Inspector）。
@@ -26,6 +27,12 @@
   - `cf` CLI 已在本机认证。外部写操作要先问负责人。
 
 ## 会话日志
+
+### 2026-12-10 · Claude Code（Opus 5.5）
+- 第 8 步完成：负责人推送并在 Vercel 导入，绑定 `hng-next.kojisho.com`。线上 parity 发现 v1 booklist 预渲染后被 Vercel CDN 加了 CORS 头，改为按请求渲染（`d46c7e0`），并加了 E2E。
+- GA：`@next/third-parties` 过不了 Google 的安装检测，改为服务端写入标准片段；同时支持 `G-` 和 `GTM-`。
+- 负责人决定：暂不设限流；旧域名暂不切换。都记入新建的 `todo.md`。
+- 用 Claude 连接器实测 MCP；Rich Results Test / Schema Markup Validator 检查 JSON-LD，修了文献页 `holdingArchive` 的类型警告。
 
 ### 2026-12-09（晚）· Claude Code（Opus 5.5）
 - 第 8 步开始。负责人决定：Vercel 用 GitHub 集成；统计用 GA4；预览阶段不设限流。

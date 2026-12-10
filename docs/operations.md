@@ -52,7 +52,7 @@
    |---|---|---|---|
    | `SITE_URL` | `https://hng-next.kojisho.com` | 不设（默认同上） | 所有生成的绝对 URL（v3、MCP、sitemap、llms.txt、JSON-LD） |
    | `NEXT_PUBLIC_IMAGE_BASE` | 不设（默认 `https://hng-img.kojisho.com`） | 同左 | |
-   | `NEXT_PUBLIC_GA_ID` | GA4 衡量 ID（`G-…`） | **不设** | 预览不计入统计；构建时内联，改了要重新部署 |
+   | `NEXT_PUBLIC_GA_ID` | GA4 衡量 ID（`G-…`）或 GTM 容器 ID（`GTM-…`） | **不设** | 预览不计入统计；构建时内联，改了要在 Vercel 点 Redeploy |
 
 4. Deployment Protection：Vercel 默认给预览部署加登录保护，外部检查（curl、E2E、parity、MCP Inspector）会得到 401。二选一：预览时关掉保护；或开「Protection Bypass for Automation」，把 token 放进本机 `.env`（`VERCEL_BYPASS_TOKEN`，不要发到聊天里）。
 5. 预览地址出来后交给 agent 做检查（见下）。全部通过后再绑定域名：Vercel 项目 → Domains → `hng-next.kojisho.com`，按提示在 Cloudflare 加 CNAME（**DNS only，不开代理**，否则 Vercel 签不了证书）。
@@ -67,6 +67,6 @@
 
 其他：
 
-- 限流：预览阶段不设。绑定正式域名前再定（计划：Vercel Firewall 对 `/api/*` 60 次/分钟，与旧系统相同）。
-- 统计：GA4。标准 gtag.js 片段由 `src/components/google-analytics.tsx` 直接写进服务端 HTML 的 `<head>`（`NEXT_PUBLIC_GA_ID` 为空时不输出）。不用 `@next/third-parties`：它在 hydration 后才注入脚本，HTML 里没有 `<script src=…gtag/js>`，GA 的「测试安装」检测不到。
+- 限流：暂不设（2026-12-10 决定）。需要时：Vercel 项目 → Firewall → 新建规则，条件「Request Path 以 `/api/` 开头」，动作 Rate Limit，60 次/分钟/IP（与旧系统相同）。
+- 统计：`src/components/google-analytics.tsx` 把 Google 的标准片段直接写进服务端 HTML 的 `<head>`：`G-…` 用 gtag.js，`GTM-…` 用 gtm.js（并在 `<body>` 开头加 noscript iframe）；`NEXT_PUBLIC_GA_ID` 为空时不输出。不用 `@next/third-parties`：它在 hydration 后才注入脚本，HTML 里没有 `<script src=…gtag/js>`，GA 的「测试安装」检测不到。
 - Coolify 备选：`output: "standalone"` + Docker；应用无状态，可以直接迁移。
