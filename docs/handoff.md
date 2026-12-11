@@ -17,7 +17,7 @@
 - **最近一次提交**：第 8 步收尾（GTM 标准片段、JSON-LD `ArchiveComponent`、`todo.md`、文档）已提交并推送，工作区干净。
 - **进行中**：无。
 - **下一步**：负责人从 [`todo.md`](todo.md) 里选。候选：数据集下载、Claude 插件 / Skill、数据问题 Q1–Q6。限流和旧域名切换暂不做。
-- **上线后验证**：线上 E2E 14/14（`BASE_URL=https://hng-next.kojisho.com bun run e2e`）、parity 182 项 0 差异、Claude 自定义连接器可用、首页 Dataset 通过 Rich Results Test、单字页 DefinedTerm 通过 Schema Markup Validator（文献页的 `holdingArchive` 警告已修，待部署后复查）。
+- **上线后验证**：线上 E2E 14/14（`BASE_URL=https://hng-next.kojisho.com bun run e2e`）、parity 182 项 0 差异、Claude 自定义连接器可用、首页 Dataset 通过 Rich Results Test、单字页 DefinedTerm 通过 Schema Markup Validator、文献页 Manuscript / ArchiveComponent 也通过（无错误、无警告）。
 - **没做 / 留着的**：全部记在 `todo.md`。
 - **等负责人处理**：`open-questions.md` Q1–Q6。
 - **环境备忘**：
