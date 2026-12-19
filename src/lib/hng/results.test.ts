@@ -3,6 +3,7 @@ import { getHngData } from "./dataset";
 import {
   centuryOf,
   compareCharacters,
+  datasetStats,
   getBook,
   getBookGlyphs,
   getCharacterResult,
@@ -101,6 +102,14 @@ describe("compareCharacters", () => {
 });
 
 describe("books", () => {
+  test("datasetStats distinguishes distinct headwords (4,553) from main.tsv records (5,527)", () => {
+    const s = datasetStats(data);
+    expect(s.books).toBe(63);
+    expect(s.headwords).toBe(4553);
+    expect(s.headword_records).toBe(5527);
+    expect(s.glyphs).toBe(48719);
+  });
+
   test("listBooks is chronological and filterable", () => {
     const all = listBooks(data);
     expect(all).toHaveLength(63);

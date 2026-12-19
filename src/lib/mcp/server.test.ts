@@ -129,6 +129,22 @@ describe("hng_compare_characters", () => {
 });
 
 describe("book tools", () => {
+  test("standard reflects only an explicit mark in the bibliography", async () => {
+    const listing = await call("hng_list_books", {});
+    const rows = text(listing).split("\n");
+    const api = (await v3Data(v3.books, "/books")).body.data as { books: { id: string; standard: boolean }[] };
+    expect(data.books.filter((b) => b.normal_type === "標準")).toHaveLength(41);
+    expect(data.books.filter((b) => !b.normal_type)).toHaveLength(22);
+    for (const raw of data.books) {
+      const marked = raw.normal_type === "標準";
+      const label = marked ? "yes" : "not marked";
+      expect(api.books.find((b) => b.id === raw.id)?.standard).toBe(marked);
+      expect(rows.find((line) => line.startsWith("| [`" + raw.id + "`]"))?.split("|")[8].trim()).toBe(label);
+      const args = { book_id: raw.id };
+      expect(text(await call("hng_get_book", args))).toContain("standard: " + label);
+      expect(text(await call("hng_get_book_glyphs", args))).toContain("standard: " + label);
+    }
+  });
   test("hng_list_books", async () => {
     const r = await call("hng_list_books", {});
     expect(r.structuredContent).toEqual(json({ count: listBooks(data).length, books: listBooks(data) }));

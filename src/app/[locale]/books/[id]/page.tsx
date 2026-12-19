@@ -75,7 +75,7 @@ function BookHeader({ book }: { book: BookDetail }) {
     [t("book.date"), book.date],
     [
       t("book.standard"),
-      [book.standard ? t("book.std") : t("book.nstd"), book.official && t(`book.${book.official}`)].filter(Boolean).join(" · "),
+      [book.standard && t("book.std"), book.official && t(`book.${book.official}`)].filter(Boolean).join(" · ") || "—",
     ],
     ...(book.holder ? ([[t("book.holder"), book.holder]] as [string, React.ReactNode][]) : []),
     [

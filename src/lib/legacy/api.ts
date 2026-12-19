@@ -2,7 +2,7 @@
  * The frozen v1/v2 APIs, ported from hng-legacy SearchController.
  * Every quirk of the legacy JSON is intentional; do not "fix" anything here.
  */
-import { chiseChar, hngCard } from "@/lib/hng/chise";
+import { hngCard } from "@/lib/hng/chise";
 import type { HngData } from "@/lib/hng/dataset";
 import { fcode } from "@/lib/hng/fcode";
 import { phpIntval } from "@/lib/hng/php";
@@ -114,11 +114,35 @@ export function v1All(data: HngData, kanji: string): Response {
   return legacyJson(body);
 }
 
+/**
+ * Legacy SearchController::all only switched on suffixes a/b/c (d/e fell into
+ * default +0). Frozen here so v1 stays byte-for-byte identical to legacy PHP.
+ */
+function legacyChiseChar(bookId: string, glyphNum: string): string {
+  const head = glyphNum.slice(0, -1);
+  let id: number;
+  switch (glyphNum.slice(-1)) {
+    case "a":
+      id = phpIntval(head) * 10 + 1;
+      break;
+    case "b":
+      id = phpIntval(head) * 10 + 2;
+      break;
+    case "c":
+      id = phpIntval(head) * 10 + 3;
+      break;
+    default:
+      id = phpIntval(glyphNum) * 10;
+      break;
+  }
+  return `${bookId}=${id}`;
+}
+
 function allRow(joined: JoinedGlyph, book: RawBook, code: number) {
   return {
     ...joinRow(joined),
     fcode: code,
-    chisechar: chiseChar(book.id, joined.glyph.glyph_num),
+    chisechar: legacyChiseChar(book.id, joined.glyph.glyph_num),
     hngcard: hngCard(code, joined.glyph.glyph_num),
     date_order: book.date_order,
   };

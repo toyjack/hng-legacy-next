@@ -26,7 +26,7 @@ const bookProps = {
   category: { ...str, description: "区分, e.g. 南北朝写本" },
   date: { ...str, description: "作成年代 as written, e.g. 754-755, 9-10C" },
   date_order: { ...int, description: "作成順: year used for ordering" },
-  standard: { type: "boolean", description: "標準" },
+  standard: { type: "boolean", description: "True if explicitly marked 標準 in the bibliography. False means not marked, without a judgment about the source." },
   official: { type: ["string", "null"], enum: ["public", "private", null], description: "公的 / 私的" },
   holder: { ...str, description: "所蔵" },
   has_glyphs: { type: "boolean" },

@@ -36,6 +36,10 @@ function ordinal(n: number): string {
   return `${n}${s}`;
 }
 
+export function standardLabel(marked: boolean) {
+  return marked ? "yes" : "not marked";
+}
+
 function official(b: BookSummary): string {
   return b.official === "public" ? "public" : b.official === "private" ? "private" : "—";
 }
@@ -150,7 +154,7 @@ export function booksMarkdown(books: readonly BookSummary[]): string {
   ];
   for (const b of books) {
     out.push(
-      `| [\`${b.id}\`](${b.url}) | ${cell(b.name)} | ${cell(b.short_name)} | ${b.type} | ${cell(b.category)} | ${cell(b.date)} | ${b.date_order} | ${b.standard ? "yes" : "no"} | ${official(b)} | ${cell(b.holder)} | ${b.has_glyphs ? "yes" : "no"} |`,
+      `| [\`${b.id}\`](${b.url}) | ${cell(b.name)} | ${cell(b.short_name)} | ${b.type} | ${cell(b.category)} | ${cell(b.date)} | ${b.date_order} | ${standardLabel(b.standard)} | ${official(b)} | ${cell(b.holder)} | ${b.has_glyphs ? "yes" : "no"} |`,
     );
   }
   out.push("", footer());
@@ -170,7 +174,7 @@ export function bookMarkdown(detail: BookDetail, page: BookGlyphPage): string {
     `- type: ${b.type} ${TYPE_LABELS[b.type]}`,
     `- category: ${b.category}`,
     `- date: ${b.date} (date_order ${b.date_order}, ${ordinal(centuryOf(b.date_order))} century)`,
-    `- standard: ${b.standard ? "yes" : "no"}`,
+    `- standard: ${standardLabel(b.standard)}`,
     `- public/private: ${official(b)}`,
     `- holder: ${b.holder || "—"}`,
     `- ${b.stats.entries} headwords · ${b.stats.glyphs} glyphs · ${b.stats.occurrences} occurrences`,

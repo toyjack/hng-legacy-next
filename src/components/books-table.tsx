@@ -93,8 +93,7 @@ export function BooksTableView({
                   {b.date}
                 </td>
                 <td data-label={label("standard")}>
-                  {b.standard ? label("std") : label("nstd")}
-                  {b.official ? ` · ${b.official === "public" ? label("public") : label("private")}` : ""}
+                  {[b.standard ? label("std") : null, b.official ? label(b.official) : null].filter(Boolean).join(" · ") || "—"}
                 </td>
                 <td data-label={label("holder")}>{b.holder}</td>
               </tr>

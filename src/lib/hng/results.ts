@@ -129,6 +129,15 @@ export interface BookGlyphPage {
   glyphs: Glyph[];
 }
 
+export interface DatasetStats {
+  books: number;
+  /** Distinct headword characters (異なり見出し字数, e.g. 4,553). */
+  headwords: number;
+  /** Total main.tsv rows / integrated IDs (見出し字項目数, e.g. 5,527). */
+  headword_records: number;
+  glyphs: number;
+}
+
 export const MAX_COMPARE_CHARS = 20;
 export const MAX_PER_PAGE = 500;
 export const DEFAULT_PER_PAGE = 100;
@@ -303,6 +312,17 @@ export function compareCharacters(data: HngData, chars: readonly string[], filte
     filters: f,
     rows,
     url: guiUrl.compare(list),
+  };
+}
+
+/** Dataset-wide summary counts, distinguishing distinct headword characters from main.tsv rows. */
+export function datasetStats(data: HngData): DatasetStats {
+  const idx = index(data);
+  return {
+    books: idx.books.length,
+    headwords: new Set(data.mainById.map((m) => m.entry)).size,
+    headword_records: data.mainById.length,
+    glyphs: data.meta.counts.glyphs,
   };
 }
 

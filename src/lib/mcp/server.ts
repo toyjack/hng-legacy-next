@@ -6,7 +6,7 @@
  */
 import { McpServer, type CallToolResult } from "@modelcontextprotocol/server";
 import * as z from "zod/v4";
-import { bookMarkdown, booksMarkdown, characterMarkdown, compareMarkdown, footer, TYPE_LABELS } from "@/lib/ai/markdown";
+import { standardLabel, bookMarkdown, booksMarkdown, characterMarkdown, compareMarkdown, footer, TYPE_LABELS } from "@/lib/ai/markdown";
 import type { HngData } from "@/lib/hng/dataset";
 import { glyphImageUrl } from "@/lib/hng/images";
 import {
@@ -128,7 +128,7 @@ export function createHngServer(data: HngData, deps: ServerDeps = {}): McpServer
     "hng_list_books",
     {
       title: "List sources",
-      description: "The bibliography of the 63 sources (manuscripts and printed editions), chronological, as on /books. Each has an id for the other book tools.",
+      description: "The bibliography of the 63 sources (manuscripts and printed editions), chronological, as on /books. Each has an id for the other book tools. A false standard flag means the source is not marked 標準 in the bibliography.",
       inputSchema: z.object(filterShape),
       annotations: READ_ONLY,
     },
@@ -144,14 +144,14 @@ export function createHngServer(data: HngData, deps: ServerDeps = {}): McpServer
     "hng_get_book",
     {
       title: "Get a source",
-      description: "Metadata and counts of one source, as on /books/{id}: name, type, category, date, standard, public/private, holder, headword/glyph/occurrence counts.",
+      description: "Metadata and counts of one source, as on /books/{id}: name, type, category, date, standard, public/private, holder, headword/glyph/occurrence counts. A false standard flag means the source is not marked 標準 in the bibliography.",
       inputSchema: z.object({ book_id: z.string().min(1).describe("Source id from hng_list_books, e.g. kyu") }),
       annotations: READ_ONLY,
     },
     async ({ book_id }) => {
       const detail = getBook(data, book_id);
       if (!detail) return fail("NOT_FOUND", `no book with id "${book_id}"; call hng_list_books for the ids`);
-      const text = [`# ${detail.name}`, "", `GUI: ${detail.url}`, "", "```json", JSON.stringify(detail, null, 1), "```", "", footer()].join("\n");
+      const text = [`# ${detail.name}`, "", `GUI: ${detail.url}`, "", `- standard: ${standardLabel(detail.standard)}`, "", "```json", JSON.stringify(detail, null, 1), "```", "", footer()].join("\n");
       return ok(text, detail);
     },
   );
@@ -160,7 +160,7 @@ export function createHngServer(data: HngData, deps: ServerDeps = {}): McpServer
     "hng_get_book_glyphs",
     {
       title: "Browse a source's glyphs",
-      description: `One page of a source's glyphs in the order of its glyph table, as on /books/{id}?page=N. Pages start at 1; has_more tells whether another page follows.`,
+      description: `One page of a source's glyphs in the order of its glyph table, as on /books/{id}?page=N. Pages start at 1; has_more tells whether another page follows. A false standard flag means the source is not marked 標準 in the bibliography.`,
       inputSchema: z.object({
         book_id: z.string().min(1).describe("Source id from hng_list_books, e.g. kyu"),
         page: z.number().int().min(1).default(1).describe("Page number, from 1"),

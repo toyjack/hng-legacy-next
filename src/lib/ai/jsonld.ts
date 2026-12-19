@@ -3,7 +3,7 @@
  * (character page) and a source (book page). Built from the view model only.
  */
 import type { HngData } from "@/lib/hng/dataset";
-import { listBooks, type BookDetail, type CharacterResult } from "@/lib/hng/results";
+import { datasetStats, listBooks, type BookDetail, type CharacterResult } from "@/lib/hng/results";
 import { ATTRIBUTION, LICENSE_URL, SITE_URL, SOURCE_URL } from "@/lib/site";
 
 const PUBLISHER_NAME = "漢字字体規範史データセット保存会";
@@ -15,6 +15,7 @@ export type JsonLd = Record<string, unknown>;
 
 export function datasetJsonLd(data: HngData, description: string): JsonLd {
   const books = listBooks(data);
+  const s = datasetStats(data);
   return {
     "@context": "https://schema.org",
     "@type": "Dataset",
@@ -32,7 +33,7 @@ export function datasetJsonLd(data: HngData, description: string): JsonLd {
     keywords: ["漢字", "字体", "異体字", "写本", "版本", "Chinese characters", "glyphs", "variant characters", "manuscripts"],
     temporalCoverage: `${String(books[0]!.date_order).padStart(4, "0")}/${String(books.at(-1)!.date_order).padStart(4, "0")}`,
     dateModified: data.meta.generated_at,
-    size: `${books.length} sources, ${data.mainById.length} headword records, ${data.meta.counts.glyphs} glyphs`,
+    size: `${s.books} sources, ${s.headwords} headwords (${s.headword_records} records), ${s.glyphs} glyphs`,
   };
 }
 

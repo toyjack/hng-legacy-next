@@ -3,7 +3,7 @@
  * (the same plus the field guide and the whole bibliography).
  */
 import type { HngData } from "@/lib/hng/dataset";
-import { MAX_COMPARE_CHARS, listBooks } from "@/lib/hng/results";
+import { MAX_COMPARE_CHARS, datasetStats, listBooks } from "@/lib/hng/results";
 import { BOOK_TYPES } from "@/lib/hng/types";
 import { INSTRUCTIONS } from "@/lib/mcp/server";
 import { ATTRIBUTION, LICENSE_NAME, LICENSE_URL, SITE_URL, SOURCE_URL } from "@/lib/site";
@@ -11,10 +11,12 @@ import { TYPE_LABELS, booksMarkdown } from "./markdown";
 
 function counts(data: HngData) {
   const books = listBooks(data);
+  const s = datasetStats(data);
   return {
-    books: books.length,
-    headwords: data.mainById.length,
-    glyphs: data.meta.counts.glyphs,
+    books: s.books,
+    headwords: s.headwords,
+    records: s.headword_records,
+    glyphs: s.glyphs,
     years: `${books[0]!.date_order}–${books.at(-1)!.date_order}`,
   };
 }
@@ -24,7 +26,7 @@ export function llmsTxt(data: HngData): string {
   const ex = encodeURIComponent("京");
   return `# HNG 単字検索 — Hanzi Normative Glyphs (漢字字体規範史データセット) Character Search
 
-> Glyph images of Chinese characters collected from ${c.books} Chinese, Japanese and Korean manuscripts and printed editions dated ${c.years}: ${c.headwords} headword records and ${c.glyphs} glyphs, searchable by character. Every glyph links to its image and to its records in CHISE. Data ${ATTRIBUTION} (${SOURCE_URL}).
+> Glyph images of Chinese characters collected from ${c.books} Chinese, Japanese and Korean manuscripts and printed editions dated ${c.years}: ${c.headwords} headwords (${c.records} headword records) and ${c.glyphs} glyphs, searchable by character. Every glyph links to its image and to its records in CHISE. Data ${ATTRIBUTION} (${SOURCE_URL}).
 
 Results are the same everywhere: the web pages, their Markdown views, the REST API and the MCP server all come from one view model. Sources are ordered chronologically. Source types: ${BOOK_TYPES.map((t) => `${t} ${TYPE_LABELS[t]}`).join(", ")}.
 

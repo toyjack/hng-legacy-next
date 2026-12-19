@@ -31,7 +31,7 @@
 | 面向 AI | 无 | MCP 服务器（6 个工具）、llms.txt、Markdown 版页面、JSON-LD、sitemap |
 | 图片 | Git 仓库 + PHP 逐张返回 | Cloudflare R2 + 自定义域名 + CDN（1 年缓存）；旧路径 308 重定向 |
 | 部署 | 单台服务器（nginx + PHP-FPM + MySQL） | Vercel（GitHub 集成，推送即部署）；可迁到 Coolify（Docker） |
-| 测试 | 8 个 API 特性测试（2026-10 补写） | 139 个单元 / 契约测试（2 万余个断言）、8 个 golden 比对、14 项 E2E、新旧 API 抽样比对 |
+| 测试 | 8 个 API 特性测试（2026-10 补写） | 142 个单元 / 契约测试（2 万余个断言）、8 个 golden 比对、24 项 E2E、新旧 API 抽样比对 |
 | 许可 | 未标明 | 数据 CC BY-SA 4.0，出处「© 漢字字体規範史データセット保存会」 |
 
 ### 1.3 实施步骤与时间线
@@ -144,12 +144,13 @@ data/tsv/*.tsv ──(bun run data，构建时)──▶ src/generated/hng-data.
 
 ### 4.3 CHISE / HNG 卡片（`chise.ts`、`fcode.ts`）
 
-fcode、charID、chisechar、hngcard 的算法与原版完全相同（见 `01-legacy-system.md` §4.3），并有单元测试（如 `0630a` → `kyu=6301`、`47-630`）。
+fcode、hngcard 的算法与原版相同（见 `01-legacy-system.md` §4.3）；`chiseCharId` 按守岡［2019］（『東方學報』94，p.313）的完整定义映射任意小写字母后缀 `a..z` → `+1..+26`（覆盖数据集中 10 处 `d/e` 后缀字形，如 `0794d` → `7944`、`1579e` → `15795`），而冻结的 `legacy` v1 在 `src/lib/legacy/api.ts` 中保留旧 PHP 仅处理 `a/b/c` 的历史行为以维持逐字节兼容。
 
 ### 4.4 统一视图模型（`results.ts`）
 
 | 函数 | 返回 | 使用者 |
 |---|---|---|
+| `datasetStats(data)` | 数据集整体规模（文献 63、不同见出し字 4,553、见出し字项目 5,527、字形 48,719） | 首页、概要页、llms.txt、JSON-LD |
 | `getCharacterResult(data, char, filters?)` | 单字结果：见出し字（可能多个）、按年代排列的文献及字形、合计 | 单字页、v3 `/characters/{char}`、`/search`、MCP `hng_search_character`、`/search/{字}.md` |
 | `compareCharacters(data, chars, filters?)` | 对比表：行是含任一字的文献（年代顺），列是各字 | 对比页、v3 `/compare`、MCP `hng_compare_characters`、`/search/{多字}.md` |
 | `listBooks(data, filters?)` | 书目（年代顺） | 文献一览、v3 `/books`、MCP `hng_list_books`、`/books.md` |
@@ -166,7 +167,7 @@ fcode、charID、chisechar、hngcard 的算法与原版完全相同（见 `01-le
 与原版相比的语义改进：
 
 1. 同一见出し字的多行 main（如「富」的 02366/02366b/02366c）合并为一个 headword。
-2. 一个字同时是见出し字和异体字时（14 个字，如 状 / 狀），返回**全部**命中的 headword，并在每个字形上标明其所属见出し字（原版只显示第一条，用户无法区分）。
+2. 检索字命中多个见出し字时（15 个字，其中 14 个兼具见出し字和异体字身份，另有「斎」仅作异体字命中「齋」「齎」），返回**全部**命中的 headword，并在每个字形上标明其所属见出し字（原版只显示第一条，用户无法区分）。
 3. 结果对象带有对应网页的 URL，便于用户和 AI 核对、引用。
 
 ---
@@ -249,7 +250,7 @@ fcode、charID、chisechar、hngcard 的算法与原版完全相同（见 `01-le
 - 单字页只保留「種類別 / 年代順」切换，不提供类型和年代筛选（筛选放在 API / MCP 中）；6 类固定顺序显示，空类显示「—」。
 - 对比页不提供筛选。
 - 文献一览默认显示全部、所有类型都不勾选；可多选，也可全部取消。
-- 书目详情用浮层显示（portal 渲染，不会被横向滚动区域裁掉；鼠标悬停、键盘聚焦、触屏点按都能打开），解决了原型中提示框被遮挡的问题。
+- 书目详情用浮层显示（portal 渲染，不会被横向滚动区域裁掉；鼠标悬停、触屏点按或键盘 Enter / 空格激活均可打开；仅聚焦不展开，键盘激活后焦点进入详情链接，Esc 返回简称，移入浮层保持展开，单字页与对比页均可通过浮层内链接直达文献详情页 `/books/{id}`）；原始书目未标注「標準」时留空（仅显示公／私），不标「非標準」；首页保留三栏，在 4,553 字下方用小字显示 5,527 项，概要页并列解释。Markdown 和 MCP 文本用 not marked 表示原表未标注；v3 与 MCP 的 standard=false 仅指无标记。
 - 手机端：导航收进菜单按钮，检索框保留。
 - 多见出し字时，在见出し字卡片和每个字形右上角标出所属见出し字，并用一行说明（如「「状」は複数の見出し字（状・狀）に当たるため…」）解释。
 
@@ -311,8 +312,8 @@ fcode、charID、chisechar、hngcard 的算法与原版完全相同（见 `01-le
 ### 9.3 「与网页结果一致」的保证机制
 
 1. **构造上的一致**：所有出口调用同一组 `results.ts` 函数，自己只做序列化。
-2. **测试上的一致**：`src/lib/mcp/server.test.ts` 通过真实的 Streamable HTTP 处理函数调用 MCP，对数据集中**全部 4,553 个见出し字**逐个断言四者相等：
-   `MCP 的 structuredContent` = `视图模型（网页所用）` = `v3 响应的 data`，且 `MCP 的文本` = `该字 Markdown 版页面`。
+2. **测试上的一致**：`src/lib/mcp/server.test.ts` 通过真实的 Streamable HTTP 处理函数调用 MCP，对数据集中**全部 4,553 个见出し字**逐字验证下列两组数据关系（不含浏览器逐页渲染）：
+   `MCP 的 structuredContent` = `视图模型（网页所用）` = `v3 响应的 data`，且 `MCP 的文本` = `该字 Markdown 生成结果`。
    文献列表、每本文献、分页、对比和错误情形同样比对；结构化结果还对照 OpenAPI schema 校验。
 3. **上线后的确认**：用 MCP 客户端对生产域名调用，并在 Claude 中添加为自定义连接器实际使用（例：「東」限定日本写本，返回 8 本文献、8 个字形；取图工具返回字形图像）。
 
@@ -342,9 +343,9 @@ fcode、charID、chisechar、hngcard 的算法与原版完全相同（见 `01-le
 
 | 层次 | 内容 | 规模 / 结果（2026-12-10） |
 |---|---|---|
-| 单元 / 契约测试（`bun test`） | 领域核心（fcode、charID、排序、码位、两种匹配模式的边界情况）、视图模型、v1/v2（移植旧测试 + 8 个 golden 逐字节比对）、v3（对照 OpenAPI 校验）、MCP 一致性（全部 4,553 个见出し字）、Markdown / llms.txt / JSON-LD / sitemap、三种语言文案一致性 | 8 个测试文件、139 个测试、2 万余个断言，全部通过 |
-| 新旧 API 比对（`bun run parity`） | 182 个探针，对旧生产与新生产比较状态码、响应头、响应体字节 | 0 差异 |
-| E2E（Playwright，`bun run e2e`） | 只读，可对任意部署运行：检索与视图切换、旧 URL、对比、文献筛选与翻页、语言切换、404、手机端菜单、`/image` 重定向与 R2 取图、`01_khh` 不暴露、v1 无 CORS / v2 有 CORS 与 400、v3 许可信息、Markdown 与协商缓存、llms.txt / sitemap / robots、MCP（2025 版协议客户端） | 14 项，对生产域名全部通过 |
+| 单元 / 契约测试（`bun test`） | 领域核心（fcode、charID、排序、码位、两种匹配模式的边界情况）、视图模型、v1/v2（移植旧测试 + 8 个 golden 逐字节比对）、v3（对照 OpenAPI 校验）、MCP 一致性（全部 4,553 个见出し字）、Markdown / llms.txt / JSON-LD / sitemap、三种语言文案一致性 | 8 个测试文件、142 个测试、2 万余个断言，全部通过 |
+| 新旧 API 比对（`bun run parity`） | 182 个探针，对旧生产与新生产比较状态码、响应头、响应体字节 | 既有记录 0 差异，本轮未重跑线上探针 |
+| E2E（Playwright，`bun run e2e`） | 只读，可对任意部署运行：检索与视图切换、旧 URL、对比、文献筛选与翻页、语言切换、404、手机端菜单、`/image` 重定向与 R2 取图、`01_khh` 不暴露、v1 无 CORS / v2 有 CORS 与 400、v3 许可信息、Markdown 与协商缓存、llms.txt / sitemap / robots、MCP（2025 版协议客户端） | 原 14 项曾在生产域名通过；新增 10 项浮层交互测试只在本地验证，见交接记录 |
 | 结构化数据 | Rich Results Test、Schema Markup Validator | 无错误、无警告 |
 | 生产构建 | 类型检查、lint、`next build` | 通过（243 个静态页面） |
 
@@ -373,7 +374,7 @@ fcode、charID、chisechar、hngcard 的算法与原版完全相同（见 `01-le
 | Q4 | hok/0263 同时登记给「末」和「龜」 | 有倾向（看图判断「末」应为 0514），待确认 |
 | Q5 | 42 本文献中图像与数据行不对应（有数据无图 75 行、有图无数据 363 张），已生成对照报告 | 未决 |
 | Q6 | 117 条非标准大字典号、带撇号或为空的大漢和号是否生成 CHISE 链接 | 未决 |
-| Q7 | 一个字同时是见出し字和异体字（14 个字） | 已解决：界面标出所属见出し字 |
+| Q7 | 15 个检索字命中多个见出し字（14 个兼具两种身份，另有「斎」） | 已解决：界面标出所属见出し字 |
 | Q8 | 数据许可 | 已解决：CC BY-SA 4.0 |
 
 ---

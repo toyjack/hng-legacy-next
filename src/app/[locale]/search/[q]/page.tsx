@@ -17,6 +17,7 @@ import {
 } from "@/lib/hng/results";
 import { BOOK_TYPES } from "@/lib/hng/types";
 import { Link } from "@/i18n/navigation";
+import { BookInfo } from "@/components/book-info";
 import { BookColumn, GlyphTile, type HeadwordMarks } from "@/components/glyph";
 import { TypeTag, typeColor } from "@/components/type-tag";
 import { ViewSwitch, ViewSwitchFrame } from "@/components/view-switch";
@@ -255,7 +256,7 @@ function CompareView({ result, truncated }: { result: CompareResult; truncated: 
             {result.rows.map((row) => (
               <tr key={row.book.id}>
                 <td className="border-b border-l-[3px] border-rule px-2.5 py-2 align-top" style={{ ...typeColor(row.book.type), borderLeftColor: "var(--c)" }}>
-                  <b className="block text-sm">{row.book.short_name}</b>
+                  <BookInfo book={row.book} />
                   <span className="text-xs text-mute">
                     {row.book.date} · {t(`types.${row.book.type}`)}
                   </span>

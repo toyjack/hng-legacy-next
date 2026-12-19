@@ -36,10 +36,12 @@ describe("fcode", () => {
 });
 
 describe("CHISE ids", () => {
-  test("glyph number suffix a/b/c becomes +1/+2/+3", () => {
+  test("glyph number suffix a..z becomes +1..+26 (including d/e rows in the dataset)", () => {
     expect(chiseCharId("0630a")).toBe(6301);
     expect(chiseCharId("0630b")).toBe(6302);
     expect(chiseCharId("0630c")).toBe(6303);
+    expect(chiseCharId("0794d")).toBe(7944);
+    expect(chiseCharId("1579e")).toBe(15795);
     expect(chiseCharId("0001")).toBe(10);
   });
   test("chisechar and hngcard match the legacy SearchApiTest", () => {

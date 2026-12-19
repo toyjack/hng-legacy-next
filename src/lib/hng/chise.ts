@@ -1,21 +1,16 @@
 import { phpIntval } from "./php";
 
 /**
- * CHISE character id suffix of a glyph, ported from SearchController::all:
- * "0630a" → 6301, "0630b" → 6302, "0630c" → 6303, "0630" → 6300.
+ * CHISE character id suffix of a glyph (Morioka 2019, Toho Gakuho 94, p. 313):
+ * card number * 10 + suffix index (none → +0, "a" → +1, "b" → +2, …, "e" → +5).
+ * Note: the frozen legacy v1 API only handled a/b/c and keeps its own copy.
  */
 export function chiseCharId(glyphNum: string): number {
-  const head = glyphNum.slice(0, -1);
-  switch (glyphNum.slice(-1)) {
-    case "a":
-      return phpIntval(head) * 10 + 1;
-    case "b":
-      return phpIntval(head) * 10 + 2;
-    case "c":
-      return phpIntval(head) * 10 + 3;
-    default:
-      return phpIntval(glyphNum) * 10;
+  const last = glyphNum.charCodeAt(glyphNum.length - 1);
+  if (last >= 97 && last <= 122) {
+    return phpIntval(glyphNum.slice(0, -1)) * 10 + (last - 96);
   }
+  return phpIntval(glyphNum) * 10;
 }
 
 /** "kyu=6301": the CHISE `repi.hng-…` key of a glyph. */

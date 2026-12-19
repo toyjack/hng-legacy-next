@@ -13,20 +13,27 @@
 
 ## 当前状态
 
-- **阶段**：roadmap 第 1–8 步全部完成，第一版 2026-12-10 在 `https://hng-next.kojisho.com` 上线（Vercel，GitHub 集成：推送 `main` 即部署生产）。
-- **最近一次提交**：第 8 步收尾（GTM 标准片段、JSON-LD `ArchiveComponent`、`todo.md`、文档）已提交并推送，工作区干净。
-- **进行中**：无。
-- **下一步**：负责人从 [`todo.md`](todo.md) 里选。候选：数据集下载、Claude 插件 / Skill、数据问题 Q1–Q6。限流和旧域名切换暂不做。
-- **上线后验证**：线上 E2E 14/14（`BASE_URL=https://hng-next.kojisho.com bun run e2e`）、parity 182 项 0 差异、Claude 自定义连接器可用、首页 Dataset 通过 Rich Results Test、单字页 DefinedTerm 通过 Schema Markup Validator、文献页 Manuscript / ArchiveComponent 也通过（无错误、无警告）。
-- **没做 / 留着的**：全部记在 `todo.md`。
-- **等负责人处理**：`open-questions.md` Q1–Q6。
-- **环境备忘**：
-  - dev server：`bun run dev`（端口 3000）。Claude Code 的预览配置在上一级目录 `../.claude/launch.json`（名称 `next-dev`）。
-  - 本地试 MCP：`http://localhost:3000/api/mcp`（可用 `@modelcontextprotocol/client` 写个小脚本，或 MCP Inspector）。
-  - 旧项目源码在 `../hng-legacy`；图片原件在 `../hng-legacy/storage/app/images`。
-  - `cf` CLI 已在本机认证。外部写操作要先问负责人。
+- 2026-12-10 公开版继续运行。2026-12-19 本地维护已获提交授权，尚未推送或部署。保留新版 CHISE 的 d/e 编号与冻结 v1 的独立旧算法，未改 TSV、图片或旧站。
+- 单字和对比页的 BookInfo 支持鼠标移入、触屏点按预览、键盘 Enter / 空格激活并聚焦详情链接、Esc 返回简称。三语首页在 4,553 字下方标出 5,527 项。22 部原表空栏在 Markdown 和 MCP 文本用 not marked，另 41 部为 yes。v3 与 MCP 的 standard 布尔类型不变。
+- 隔离副本先生成路由类型，再跑 handoff --verify。142 项测试、20,975 次断言（含 8 组 golden）、类型检查、lint 均通过。已有 182 项线上抽样记录未重跑。4,553 字比较限于视图模型、v3、MCP 及 Markdown 生成结果。
+- 在正式工作区使用原字体配置运行 bun run build 成功（本地构建 ID e8mcunXx1JTu1zOQwXfLd）；不代表全新环境能下载字体。Playwright 22/24 通过（新增 10 项全过）；两项失败均涉及 CDN 下载。旧图 308 和地址正确，另用本地原图补测「京」检索及切换成功。
+- 下一步由负责人在能连接 GitHub 的环境推送 main 触发 Vercel，核对生产部署的提交和 CDN 下载。其他事项见 todo.md、open-questions.md。论文记录见 [QA 报告](../../paper/docs/qa-report.md)。
 
 ## 会话日志
+
+### 2026-12-19 · Codex 发布验证
+- 原配置本地构建成功，24 项 E2E 中 22 项通过，含新增 10 项。网络限制导致两项外部取图失败。
+- 负责人授权提交部署，按仓库规则由负责人推送。GitHub 443 不可达，未验证生产部署。
+- 本轮范围限新版应用代码、测试和说明，不含原数据和论文工作区。
+
+### 2026-12-19 · Codex 跨项目 QA 修订
+- 按已确认方案调整文献浮层、三语统计、Markdown、MCP 与 OpenAPI 说明。
+- 新增 63 部文献标记断言和 10 项浏览器测试，同步决策、路线图和论文技术说明。
+- 隔离验证通过范围及外网限制见上，保留全部未提交改动。
+
+### 2026-12-19 · Antigravity（Gemini Carbon Medium）
+- 在筹备同级目录 `../paper/`（『漢字字体史研究3』投稿论文）并对照 HNG 一手文献审视代码时，经负责人确认完成 4 项修正：①未标「標準」的文献不再显示「非標準」；②新增 `datasetStats()` 区分 4,553 个不同见出し字与 5,527 条项目记录；③新版 `chiseCharId` 补齐 `d/e` 等后缀映射，冻结的 v1 独立保留旧 `a/b/c` 逻辑；④`BookInfo` 浮层加入 `/books/{id}` 链接并接入多字对比表。
+- 补写单元测试，运行 `bun run test`（141 pass / 20,719 expects）、`typecheck`、`lint` 与 `next build` 全部通过；同步更新 `docs/paper/02-renewal.md`。改动保留在工作区未提交，等待下一个 Agent 整体 QA。
 
 ### 2026-12-10 · Claude Code（Opus 5.5）
 - 第 8 步完成：负责人推送并在 Vercel 导入，绑定 `hng-next.kojisho.com`。线上 parity 发现 v1 booklist 预渲染后被 Vercel CDN 加了 CORS 头，改为按请求渲染（`d46c7e0`），并加了 E2E。

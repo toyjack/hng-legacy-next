@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { useFormatter, useTranslations } from "next-intl";
 import { getTranslations } from "next-intl/server";
 import { getHngData } from "@/lib/hng/dataset";
+import { datasetStats, type DatasetStats } from "@/lib/hng/results";
 import { LICENSE_URL, SOURCE_URL } from "@/lib/site";
 
 const OLD_SITE = "https://search.hng-data.org/";
@@ -13,10 +14,10 @@ export async function generateMetadata(): Promise<Metadata> {
 
 export default async function AboutPage() {
   const data = await getHngData();
-  return <About counts={{ books: data.books.length, headwords: data.mainById.length, glyphs: data.meta.counts.glyphs }} />;
+  return <About counts={datasetStats(data)} />;
 }
 
-function About({ counts }: { counts: { books: number; headwords: number; glyphs: number } }) {
+function About({ counts }: { counts: DatasetStats }) {
   const t = useTranslations("about");
   const format = useFormatter();
   return (
@@ -27,6 +28,7 @@ function About({ counts }: { counts: { books: number; headwords: number; glyphs:
         {t("body2", {
           books: format.number(counts.books),
           headwords: format.number(counts.headwords),
+          records: format.number(counts.headword_records),
           glyphs: format.number(counts.glyphs),
         })}
       </p>

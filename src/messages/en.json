@@ -32,6 +32,7 @@
     "examples": "Examples",
     "intro": "This database contains glyph images collected from 63 Chinese, Japanese and Korean manuscripts and printed editions, searchable by headword. Results can be arranged by source type (Chinese manuscripts, Chinese prints, Japanese manuscripts, Japanese prints, Korean sources, other sources) or by date, and each glyph links to its record and occurrence card in CHISE.",
     "books": "sources",
+    "records": "{count} records",
     "headwords": "headwords",
     "glyphs": "glyphs",
     "byType": "Source types",
@@ -54,11 +55,11 @@
     "standard": "Standard / official",
     "holder": "Holder",
     "std": "standard",
-    "nstd": "non-standard",
     "public": "public",
     "private": "private",
     "noGlyphs": "no glyph data",
     "stats": "Headwords / glyphs / occurrences",
+    "detail": "View source glyphs",
     "quote": "{name}"
   },
   "char": {
@@ -108,7 +109,7 @@
   "about": {
     "title": "About",
     "body1": "The Hanzi Normative Glyphs (HNG) Dataset (漢字字体規範史データセット) collects glyphs from Chinese, Japanese and Korean manuscripts and printed editions for research on the history of character-form standards. This site provides character search over it.",
-    "body2": "Coverage: {books} sources, {headwords} headwords and {glyphs} glyphs. Each glyph links to its record and occurrence card in CHISE.",
+    "body2": "Coverage: {books} sources, {headwords} headwords ({records} records) and {glyphs} glyphs. Each glyph links to its record and occurrence card in CHISE.",
     "sourceTitle": "Source",
     "source": "Copyright in the data belongs to the 漢字字体規範史データセット保存会. See <link>www.hng-data.org</link> for the original data and details.",
     "licenseTitle": "Terms of use",

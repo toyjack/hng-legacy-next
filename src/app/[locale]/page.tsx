@@ -3,7 +3,7 @@ import { getTranslations } from "next-intl/server";
 import { datasetJsonLd, type JsonLd as JsonLdData } from "@/lib/ai/jsonld";
 import { JsonLd } from "@/components/json-ld";
 import { getHngData } from "@/lib/hng/dataset";
-import { listBooks } from "@/lib/hng/results";
+import { type DatasetStats, datasetStats, listBooks } from "@/lib/hng/results";
 import { BOOK_TYPES } from "@/lib/hng/types";
 import { guiUrl } from "@/lib/site";
 import { Link } from "@/i18n/navigation";
@@ -16,11 +16,7 @@ export default async function HomePage() {
   const data = await getHngData();
   const books = listBooks(data);
   const perType = Object.fromEntries(BOOK_TYPES.map((t) => [t, books.filter((b) => b.type === t).length]));
-  const stats = {
-    books: books.length,
-    headwords: data.mainById.length,
-    glyphs: data.meta.counts.glyphs,
-  };
+  const stats = datasetStats(data);
   // The citation example shows the data build date as its access date.
   const jsonLd = datasetJsonLd(data, (await getTranslations("site"))("description"));
   return <Home perType={perType} stats={stats} citeOn={data.meta.generated_at} jsonLd={jsonLd} />;
@@ -33,7 +29,7 @@ function Home({
   jsonLd,
 }: {
   perType: Record<string, number>;
-  stats: { books: number; headwords: number; glyphs: number };
+  stats: DatasetStats;
   citeOn: string;
   jsonLd: JsonLdData;
 }) {
@@ -74,6 +70,9 @@ function Home({
           <div key={key}>
             <b className="block font-serif text-2xl leading-tight sm:text-3xl">{format.number(n)}</b>
             <span className="text-sm text-mute">{t(key)}</span>
+            {key === "home.headwords" && (
+              <small className="block text-xs text-mute">{t("home.records", { count: format.number(stats.headword_records) })}</small>
+            )}
           </div>
         ))}
       </div>

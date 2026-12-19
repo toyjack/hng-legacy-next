@@ -53,6 +53,11 @@ describe("SearchApiTest port", () => {
     expect(body["日本写本"].kyu[0].hngcard).toBe("12-630");
   });
 
+  test("v1 all keeps legacy a/b/c-only chisechar quirk for suffix d", async () => {
+    const body = await json(v1All(fixture([kyuBook], { kyu: [glyph("0794d")] }), "京"));
+    expect(body["日本写本"].kyu[0].chisechar).toBe("kyu=7940");
+  });
+
   test("v2 search has CORS header and unicode", async () => {
     const r = v2Search(base(), "京");
     expect(r.headers.get("Access-Control-Allow-Origin")).toBe("*");
