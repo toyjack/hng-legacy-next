@@ -57,6 +57,16 @@ describe("getCharacterResult", () => {
     expect(getCharacterResult(data, "_").found).toBe(false);
   });
 
+  test("正毘178 shares the 8C初 sort key with 正毘170 without changing the legacy row", () => {
+    const books = listBooks(data);
+    expect(books.filter((b) => b.date_order === 800 && b.date === "8C初").map((b) => b.id)).toEqual(["saa", "sab"]);
+    expect(isChronological(books)).toBe(true);
+    const groups = groupByCentury(getCharacterResult(data, "学").books);
+    expect(groups.filter((g) => g.books.some((r) => r.book.id === "sab")).map((g) => g.century)).toEqual([8]);
+    expect(getCharacterResult(data, "学", { from: 801 }).books.some((r) => r.book.id === "sab")).toBe(false);
+    expect(data.books.find((b) => b.id === "sab")?.date_order).toBe("801");
+  });
+
   test("filters by type and date range", () => {
     const r = getCharacterResult(data, "一", { types: ["JM", "JP"], from: 800, to: 1200 });
     expect(r.filters).toEqual({ types: ["JM", "JP"], from: 800, to: 1200 });

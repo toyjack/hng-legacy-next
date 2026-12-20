@@ -11,7 +11,6 @@ import { fcode } from "./fcode";
 import { glyphImageUrl } from "./images";
 import { phpIntval } from "./php";
 import { findMain } from "./search";
-import { compareBooks } from "./sort";
 import { BOOK_TYPES, type BookType, type RawBook, type RawGlyph, type RawMain } from "./types";
 import { codePoints, unicodeLabel } from "./unicode";
 
@@ -153,7 +152,9 @@ export function bookSummary(data: HngData, raw: RawBook): BookSummary {
     type: raw.type as BookType,
     category: raw.kubun,
     date: raw.date,
-    date_order: phpIntval(raw.date_order),
+    // 正毘178 and 正毘170 share the 8C初 label. Use the same sort key,
+    // not a dating claim. Keep the original 801 for frozen v1/v2 only.
+    date_order: raw.id === "sab" && raw.date === "8C初" && raw.date_order === "801" ? 800 : phpIntval(raw.date_order),
     standard: raw.normal_type === "標準",
     official: raw.koushi === "公的" ? "public" : raw.koushi === "私的" ? "private" : null,
     holder: raw.shozo,
@@ -187,7 +188,9 @@ const indexes = new WeakMap<HngData, Index>();
 function index(data: HngData): Index {
   let idx = indexes.get(data);
   if (idx) return idx;
-  const books = [...data.books].sort(compareBooks).map((b) => bookSummary(data, b));
+  const books = data.books
+    .map((b) => bookSummary(data, b))
+    .sort((a, b) => a.date_order - b.date_order || a.fcode - b.fcode);
   const byMain = new Map<string, { book: BookSummary; raw: RawGlyph }[]>();
   for (const book of books) {
     for (const raw of data.glyphs(book.id)) {
