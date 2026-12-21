@@ -12,7 +12,6 @@
 
 ## 功能（`roadmap.md`「后续版本」）
 
-- [ ] **登记到 MCP Registry**（负责人操作）：插件和 `server.json` 已就绪（2026-12-21），需负责人用自己的 GitHub 账号执行 `mcp-publisher login github` 和 `mcp-publisher publish`，步骤见 `operations.md`「MCP Registry」。
 
 ## 数据（等负责人判断，见 `open-questions.md`）
 

@@ -13,9 +13,9 @@
 
 ## 当前状态
 
-- origin/main 为 e7b5b6e。数据集下载已上线（`/data`，版本 2026-12-21，生产 E2E 25/25）。
-- 本地未提交：Claude 插件市场（`.claude-plugin/marketplace.json`、`plugin/`：MCP + Skill `hng-glyph-research`）、MCP Registry 用 `server.json`（`io.github.toyjack/hng`）、一致性测试 `src/lib/mcp/plugin.test.ts`、README 安装说明、operations / decisions / todo / roadmap。159 项测试、类型检查、lint、`claude plugin validate` 通过。
-- 下一步：负责人确认后提交推送；推送后试装插件（`/plugin marketplace add toyjack/hng-legacy-next`，`/plugin install hng-glyphs@hng`）；负责人自己执行 Registry 发布（operations.md「Claude 插件与 MCP Registry」）。
+- 数据集下载（`/data`，版本 2026-12-21）和 Claude 插件（市场 `hng`、插件 `hng-glyphs`）已上线；MCP Registry 条目 `io.github.toyjack/hng` 1.0.0 已发布（active）。
+- 当前没有进行中的程序任务。剩余待办见 todo.md：数据问题 Q1–Q6（等负责人判断）、`public/` 模板 svg 清理、暂缓的运维项。
+- 改 MCP 工具或说明时：提高 `SERVER_VERSION`，同步 `server.json` / `plugin.json`（测试会提醒），负责人重新 `mcp-publisher publish`。
 - 数据变化会让 `src/lib/download/files.test.ts` 的指纹测试失败：届时更新 `DATASET_VERSION` 和 `DATASET_CONTENT_SHA256`。
 
 ## 会话日志
@@ -24,7 +24,7 @@
 - 提交推送 0fef171（12-20 的正毘178 文档）；无已合并分支可删。
 - 新增数据集下载：`exportDataset` → JSON + 3 CSV + README + SHA256SUMS + index.json，`/data` 三语页面。决定见 decisions.md 2026-12-21。
 - 155 测试 / typecheck / lint / build 通过。推送 7be19a6 后生产 E2E 25/25，生产文件校验通过。
-- 之后做了 Claude 插件 + `server.json`（未提交），Registry 发布留给负责人。
+- 之后做了 Claude 插件 + `server.json`（3170038）；负责人已装插件并发布到 MCP Registry，已核实条目。
 
 ### 2026-12-20 交接快照
 - 已同步排序口径、验证范围和论文截图注意事项。

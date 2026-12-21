@@ -79,6 +79,6 @@
   1. 安装 `mcp-publisher`（Windows PowerShell）：
      `$arch = if ([System.Runtime.InteropServices.RuntimeInformation]::ProcessArchitecture -eq "Arm64") { "arm64" } else { "amd64" }; Invoke-WebRequest -Uri "https://github.com/modelcontextprotocol/registry/releases/latest/download/mcp-publisher_windows_$arch.tar.gz" -OutFile "mcp-publisher.tar.gz"; tar xf mcp-publisher.tar.gz mcp-publisher.exe; rm mcp-publisher.tar.gz`，把 `mcp-publisher.exe` 放到 PATH 里。
   2. `mcp-publisher login github`（按提示在 https://github.com/login/device 输入代码）。
-  3. `mcp-publisher publish`。
+  3. `mcp-publisher publish`（在仓库根执行、不带参数；参数必须是 server.json 文件路径，传文件夹会报 `Incorrect function`）。
   4. 核对：`curl "https://registry.modelcontextprotocol.io/v0.1/servers?search=io.github.toyjack/hng"`。
 - 改了 MCP 工具或说明时：提高 `SERVER_VERSION`，同步 `server.json` 和 `plugin.json` 的 version（测试会提醒），再 `mcp-publisher publish`。

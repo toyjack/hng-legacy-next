@@ -57,4 +57,4 @@
 
 ## 2026-12-21 Claude 插件
 
-插件市场与 `hng-glyphs` 插件（MCP + Skill）、Registry 用的 `server.json` 已完成，`claude plugin validate` 通过，一致性测试已加。⏭ 负责人推送后试装插件，并执行 Registry 发布（见 operations.md）。
+插件市场与 `hng-glyphs` 插件（MCP + Skill）、Registry 用的 `server.json` 已完成，`claude plugin validate` 通过，一致性测试已加。已推送 3170038；负责人已安装插件，2026-12-21 发布到 MCP Registry（`io.github.toyjack/hng` 1.0.0，status active）。
