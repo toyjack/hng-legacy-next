@@ -15,6 +15,7 @@
 
 ## 数据（等负责人判断，见 `open-questions.md`）
 
+- [ ] Q4 等保存会回复（询问草稿 `data-issues/hok-0263-inquiry.md`）；Q2 负责人之后确认。
 - [ ] Q1–Q6：`glyphs` 列含义、「市」的大字典号、ucs 列错误、hok/0263 重复登记、图片与数据行不符（42 本）、非标准字典号的 CHISE 链接。
 
 ## 小事

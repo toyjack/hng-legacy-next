@@ -13,10 +13,10 @@
 
 ## 当前状态
 
-- 数据集下载（`/data`，版本 2026-12-21）和 Claude 插件（市场 `hng`、插件 `hng-glyphs`）已上线；MCP Registry 条目 `io.github.toyjack/hng` 1.0.0 已发布（active）。
-- 当前没有进行中的程序任务。剩余待办见 todo.md：数据问题 Q1–Q6（等负责人判断）、`public/` 模板 svg 清理、暂缓的运维项。
+- 数据集下载（`/data`，版本 2026-12-21）和 Claude 插件（市场 `hng`、插件 `hng-glyphs`）已上线；MCP Registry 条目 `io.github.toyjack/hng` 1.0.0 已发布（active）。`public/` 模板 svg 已删。
+- 没有进行中的程序任务，全部已提交推送。
+- 等外部：Q4（hok/0263）由负责人向保存会询问，草稿 `docs/data-issues/hok-0263-inquiry.md`；回复后改 `data/tsv/sub/hok.tsv` 并更新 `DATASET_VERSION` / `DATASET_CONTENT_SHA256`。Q2（「市」）负责人之后确认。Q1、Q3、Q5、Q6 未决。
 - 改 MCP 工具或说明时：提高 `SERVER_VERSION`，同步 `server.json` / `plugin.json`（测试会提醒），负责人重新 `mcp-publisher publish`。
-- 数据变化会让 `src/lib/download/files.test.ts` 的指纹测试失败：届时更新 `DATASET_VERSION` 和 `DATASET_CONTENT_SHA256`。
 
 ## 会话日志
 
@@ -25,6 +25,7 @@
 - 新增数据集下载：`exportDataset` → JSON + 3 CSV + README + SHA256SUMS + index.json，`/data` 三语页面。决定见 decisions.md 2026-12-21。
 - 155 测试 / typecheck / lint / build 通过。推送 7be19a6 后生产 E2E 25/25，生产文件校验通过。
 - 之后做了 Claude 插件 + `server.json`（3170038）；负责人已装插件并发布到 MCP Registry，已核实条目。
+- 删除 `public/` 模板 svg（416ab9f）。Q4 决定先问保存会（已看图确认并写日文草稿），Q2 暂缓。
 
 ### 2026-12-20 交接快照
 - 已同步排序口径、验证范围和论文截图注意事项。

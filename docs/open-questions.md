@@ -47,6 +47,8 @@ main 02799  entry=市  variants=     djt=02799  dkw=M08775  ucs=5E02   字形：
 - 若 02799 应为「巿」：修改 `data/tsv/main.tsv`（entry 与 ucs），无需改代码。
 - 若确为两个「市」：把 `headwords()` 的合并键改为 `entry + djt`，并更新 `results.test.ts`。
 
+**2026-12-21**：负责人决定暂缓，留作待办，之后确认。
+
 ## Q3 ⬜ main.tsv 的 ucs 列有两处错误
 
 ```
@@ -66,6 +68,8 @@ hok.tsv: 04712(末) 0263 0 1
 
 人工看图：`hok/0263.png` 是「龜」；hok 文件夹里没有数据行对应的 `0514.png` 看起来是「末」。
 处理方式：确认后把 hok.tsv 中「末」那行的 0263 改为 0514（并核对 glyphs/用例数）。`bun run data` 目前会报警告。
+
+**2026-12-21**：负责人决定先询问保存会，回复前不改数据。已再次看图确认（0263＝龜、0514＝末；邻号 0513＝枳、0515＝本）。询问草稿：[`data-issues/hok-0263-inquiry.md`](data-issues/hok-0263-inquiry.md)。改数据后需更新数据集下载版本（`DATASET_VERSION`）。
 
 ## Q5 ⬜ 图片与数据行对不上（42 本文献）
 
