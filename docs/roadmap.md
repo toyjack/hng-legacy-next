@@ -53,4 +53,4 @@
 
 ## 2026-12-21 数据集下载
 
-`/data` 页（ja/zh/en）提供 `hng-2026-12-21` 版：JSON（三表 + 元数据）、books / headwords / glyphs 三个 CSV、README（许可、引用、字段说明）、SHA256SUMS，另有机器可读清单 `/data/index.json`。由 `results.ts` 的 `exportDataset` 生成，与页面 / v3 / MCP 一致。导航、about、llms.txt、sitemap 已加入口。155 项测试、类型检查、lint、构建通过；本地生产构建 E2E 25/25。⏭ 待负责人推送后对生产跑 E2E。
+`/data` 页（ja/zh/en）提供 `hng-2026-12-21` 版：JSON（三表 + 元数据）、books / headwords / glyphs 三个 CSV、README（许可、引用、字段说明）、SHA256SUMS，另有机器可读清单 `/data/index.json`。由 `results.ts` 的 `exportDataset` 生成，与页面 / v3 / MCP 一致。导航、about、llms.txt、sitemap 已加入口。155 项测试、类型检查、lint、构建通过；本地生产构建 E2E 25/25。已推送 7be19a6，生产 E2E 25/25，生产下载文件 `sha256sum -c` 全部通过。
