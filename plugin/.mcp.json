@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "hng": {
+      "type": "http",
+      "url": "https://hng-next.kojisho.com/api/mcp"
+    }
+  }
+}

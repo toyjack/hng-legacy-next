@@ -1,0 +1,17 @@
+{
+  "name": "hng",
+  "description": "Hanzi Normative Glyphs (漢字字体規範史データセット): glyph search for Claude",
+  "owner": {
+    "name": "toyjack",
+    "url": "https://github.com/toyjack"
+  },
+  "plugins": [
+    {
+      "name": "hng-glyphs",
+      "source": "./plugin",
+      "description": "Search glyphs of Chinese characters in 63 Chinese, Japanese and Korean manuscripts and prints (HNG dataset), with a research skill",
+      "category": "research",
+      "tags": ["kanji", "hanzi", "glyphs", "palaeography", "digital-humanities"]
+    }
+  ]
+}

@@ -99,3 +99,9 @@
 - 版本号为日期（`src/lib/download/release.ts` 的 `DATASET_VERSION`），文件名带版本；线上只保留当前版本。测试核对导出内容的 sha256（`DATASET_CONTENT_SHA256`），数据变了而版本号没改就会失败。
 - 格式：一个 JSON（meta + books + headwords + glyphs 三张扁平表）和三张表各一个 CSV（UTF-8 无 BOM、逗号分隔、CRLF、RFC 4180）。不含图片，用 `image_url` 指向 R2。输出确定：同样的数据逐字节相同。
 - 校验文件命名为 `-SHA256SUMS.txt`（无扩展名会被 proxy 当成页面路由）；`/data/*.json|csv|txt` 加 CORS `*` 和 `max-age=3600`。
+
+## 2026-12-21 Claude 插件与 MCP Registry
+
+- 插件放在本仓库（公开）：市场 `hng`，插件 `hng-glyphs`（远程 MCP + Skill `hng-glyph-research`）。仓库没有代码许可证文件，plugin.json 不写 license。
+- MCP Registry 用 GitHub 命名空间 `io.github.toyjack/hng`（负责人选择），由负责人登录发布。
+- Skill 要点：先看图再描述字形；date_order 只是排序键；standard=false 即未标注；`glyphs` 列不解释；「HNG 中没有」只表示 63 种资料未收；全量分析用数据集下载。

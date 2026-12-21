@@ -1,0 +1,12 @@
+{
+  "name": "hng-glyphs",
+  "version": "1.0.0",
+  "description": "HNG 単字検索: glyph search over the Hanzi Normative Glyphs dataset (漢字字体規範史データセット) via its MCP server, plus a skill for glyph research and citation",
+  "author": {
+    "name": "toyjack",
+    "url": "https://github.com/toyjack"
+  },
+  "homepage": "https://hng-next.kojisho.com/api-docs",
+  "repository": "https://github.com/toyjack/hng-legacy-next",
+  "keywords": ["kanji", "hanzi", "glyphs", "mcp", "digital-humanities"]
+}

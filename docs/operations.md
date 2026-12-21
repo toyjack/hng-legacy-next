@@ -70,3 +70,15 @@
 - 限流：暂不设（2026-12-10 决定）。需要时：Vercel 项目 → Firewall → 新建规则，条件「Request Path 以 `/api/` 开头」，动作 Rate Limit，60 次/分钟/IP（与旧系统相同）。
 - 统计：`src/components/google-analytics.tsx` 把 Google 的标准片段直接写进服务端 HTML 的 `<head>`：`G-…` 用 gtag.js，`GTM-…` 用 gtm.js（并在 `<body>` 开头加 noscript iframe）；`NEXT_PUBLIC_GA_ID` 为空时不输出。不用 `@next/third-parties`：它在 hydration 后才注入脚本，HTML 里没有 `<script src=…gtag/js>`，GA 的「测试安装」检测不到。
 - Coolify 备选：`output: "standalone"` + Docker；应用无状态，可以直接迁移。
+
+## Claude 插件与 MCP Registry
+
+- 插件市场：仓库根的 `.claude-plugin/marketplace.json`（市场名 `hng`），插件在 `plugin/`（`hng-glyphs`：`.mcp.json` 指向 `/api/mcp`，Skill 在 `plugin/skills/hng-glyph-research/SKILL.md`）。安装：`/plugin marketplace add toyjack/hng-legacy-next`，`/plugin install hng-glyphs@hng`。校验：`claude plugin validate .`。
+- MCP Registry 条目：仓库根的 `server.json`（`io.github.toyjack/hng`，description ≤ 100 字符）。`src/lib/mcp/plugin.test.ts` 保证它和插件的版本 = `SERVER_VERSION`、URL = `SITE_URL/api/mcp`、Skill 提到的工具与服务器一致。
+- 发布（负责人，在仓库根执行）：
+  1. 安装 `mcp-publisher`（Windows PowerShell）：
+     `$arch = if ([System.Runtime.InteropServices.RuntimeInformation]::ProcessArchitecture -eq "Arm64") { "arm64" } else { "amd64" }; Invoke-WebRequest -Uri "https://github.com/modelcontextprotocol/registry/releases/latest/download/mcp-publisher_windows_$arch.tar.gz" -OutFile "mcp-publisher.tar.gz"; tar xf mcp-publisher.tar.gz mcp-publisher.exe; rm mcp-publisher.tar.gz`，把 `mcp-publisher.exe` 放到 PATH 里。
+  2. `mcp-publisher login github`（按提示在 https://github.com/login/device 输入代码）。
+  3. `mcp-publisher publish`。
+  4. 核对：`curl "https://registry.modelcontextprotocol.io/v0.1/servers?search=io.github.toyjack/hng"`。
+- 改了 MCP 工具或说明时：提高 `SERVER_VERSION`，同步 `server.json` 和 `plugin.json` 的 version（测试会提醒），再 `mcp-publisher publish`。

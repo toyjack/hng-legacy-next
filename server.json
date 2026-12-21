@@ -1,0 +1,17 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.toyjack/hng",
+  "title": "HNG 単字検索",
+  "description": "Glyphs of Chinese characters from 63 Chinese, Japanese and Korean manuscripts and prints (HNG).",
+  "repository": {
+    "url": "https://github.com/toyjack/hng-legacy-next",
+    "source": "github"
+  },
+  "version": "1.0.0",
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://hng-next.kojisho.com/api/mcp"
+    }
+  ]
+}
