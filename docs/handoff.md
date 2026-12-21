@@ -13,11 +13,17 @@
 
 ## 当前状态
 
-- main 与 origin/main 同为 e0268e5。新版 results.ts 对 sab 的 8C初／801 映射到 800，与 saa 同组，按 fcode 排序。仅为排序键。TSV、旧站、v1/v2 和 R2 未改。
-- 本次 143 项测试、20,980 次断言、类型检查与 lint 通过。生产 /api/v3/books/sab 返回 date_order 800。此前完整生产 E2E 24/24、182 项抽查及本地构建均早于此次修正，不作为本次复测结果。
-- 论文图 3 需使用已修正版本重截，勿直接沿用旧 .next。当前无新增程序任务。保留未提交文档，历史部署与测试见下方日志。
+- origin/main 为 0fef171（文档）。本地未提交：数据集下载功能（`/data` 页、`src/lib/download/`、`scripts/build-download.ts`、`exportDataset`、三语文案、导航 / about / llms.txt / sitemap 入口、E2E）。
+- 已验证：155 项测试、类型检查、lint、生产构建通过；本地生产服务器 E2E 25/25（含新增下载测试），下载文件 `sha256sum -c` 通过。
+- 下一步：负责人确认后提交推送，部署后对生产跑 `BASE_URL=https://hng-next.kojisho.com bun run e2e`。之后可做 todo.md 的 Claude 插件 / Skill。
+- 数据变化（TSV 更新、排序口径变更等）会让 `src/lib/download/files.test.ts` 的指纹测试失败：届时更新 `DATASET_VERSION` 和 `DATASET_CONTENT_SHA256`。
 
 ## 会话日志
+
+### 2026-12-21 · Claude Code（Opus 5.5）数据集下载
+- 提交推送 0fef171（12-20 的正毘178 文档）；无已合并分支可删。
+- 新增数据集下载：`exportDataset` → JSON + 3 CSV + README + SHA256SUMS + index.json，`/data` 三语页面。决定见 decisions.md 2026-12-21。
+- 155 测试 / typecheck / lint / build 通过，本地 E2E 25/25。未推送。
 
 ### 2026-12-20 交接快照
 - 已同步排序口径、验证范围和论文截图注意事项。

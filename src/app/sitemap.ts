@@ -25,6 +25,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     entry("/books", at, 0.8),
     entry("/about", at, 0.5),
     entry("/api-docs", at, 0.5),
+    entry("/data", at, 0.5),
     ...listBooks(data).map((b) => entry(`/books/${encodeURIComponent(b.id)}`, at, 0.6)),
     ...entries.map((c) => entry(`/search/${encodeURIComponent(c)}`, at, 0.7)),
   ];

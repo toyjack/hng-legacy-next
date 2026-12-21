@@ -6,6 +6,8 @@ import type { HngData } from "@/lib/hng/dataset";
 import { MAX_COMPARE_CHARS, datasetStats, listBooks } from "@/lib/hng/results";
 import { BOOK_TYPES } from "@/lib/hng/types";
 import { INSTRUCTIONS } from "@/lib/mcp/server";
+import { fileName } from "@/lib/download/files";
+import { DATASET_VERSION, DOWNLOAD_PATH } from "@/lib/download/release";
 import { ATTRIBUTION, LICENSE_NAME, LICENSE_URL, SITE_URL, SOURCE_URL } from "@/lib/site";
 import { TYPE_LABELS, booksMarkdown } from "./markdown";
 
@@ -41,6 +43,10 @@ Results are the same everywhere: the web pages, their Markdown views, the REST A
 - [OpenAPI 3.1 description](${SITE_URL}/api/v3/openapi.json): REST API v3 (JSON, CORS open, no key). Example: ${SITE_URL}/api/v3/characters/${ex}
 - [MCP server](${SITE_URL}/api/mcp): remote MCP over Streamable HTTP, no authentication. Tools: hng_search_character, hng_compare_characters, hng_list_books, hng_get_book, hng_get_book_glyphs, hng_get_glyph_image.
 - [API documentation](${SITE_URL}/api-docs)
+
+## Download
+
+- [Dataset download](${SITE_URL}${DOWNLOAD_PATH}): the whole dataset (version ${DATASET_VERSION}) as [JSON](${SITE_URL}${DOWNLOAD_PATH}/${fileName(".json")}) and CSV (books, headwords, glyphs), with SHA-256 checksums; same values as the pages and the API. File list: ${SITE_URL}${DOWNLOAD_PATH}/index.json
 
 ## Citation
 

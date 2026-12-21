@@ -4,6 +4,7 @@ import {
   centuryOf,
   compareCharacters,
   datasetStats,
+  exportDataset,
   getBook,
   getBookGlyphs,
   getCharacterResult,
@@ -172,5 +173,55 @@ describe("query parsing", () => {
     expect(singleChar("葛\u{E0100}")).toBe("葛"); // IVS
     expect(singleChar("京︀")).toBe("京");
     expect(queryChars("京\u{E0101}東")).toEqual(["京", "東"]);
+  });
+});
+
+describe("exportDataset", () => {
+  const ex = exportDataset(data);
+
+  test("tables cover the whole dataset", () => {
+    const s = datasetStats(data);
+    expect(ex.books).toEqual(listBooks(data));
+    expect(ex.headwords.length).toBe(s.headword_records);
+    expect(new Set(ex.headwords.map((h) => h.entry)).size).toBe(s.headwords);
+    const pageTotal = ex.books.reduce((n, b) => n + (getBookGlyphs(data, b.id)?.total ?? 0), 0);
+    expect(ex.glyphs.length).toBe(pageTotal);
+  });
+
+  test("glyphs follow book order and match the book pages", () => {
+    const kyu = getBookGlyphs(data, "kyu", 1, 500)!;
+    const fromExport = ex.glyphs.filter((g) => g.book_id === "kyu").slice(0, 500);
+    expect(fromExport).toEqual(kyu.glyphs);
+    const bookOrder = [...new Set(ex.glyphs.map((g) => g.book_id))];
+    expect(bookOrder).toEqual(ex.books.filter((b) => b.has_glyphs).map((b) => b.id));
+  });
+
+  test("a character's glyphs equal its search result", () => {
+    const r = getCharacterResult(data, "京");
+    const ids = new Set(r.headwords.flatMap((h) => h.main_ids));
+    expect(ex.glyphs.filter((g) => ids.has(g.main_id))).toEqual(r.books.flatMap((b) => b.glyphs));
+  });
+
+  test("every glyph points at a headword record; no ids outside books.tsv", () => {
+    const mains = new Set(ex.headwords.map((h) => h.main_id));
+    const books = new Set(data.books.map((b) => b.id));
+    for (const g of ex.glyphs) {
+      expect(mains.has(g.main_id)).toBe(true);
+      expect(books.has(g.book_id)).toBe(true);
+    }
+    expect(JSON.stringify(ex)).not.toContain("01_khh");
+  });
+
+  test("headword record shape", () => {
+    expect(ex.headwords.find((h) => h.main_id === "00157")).toEqual({
+      main_id: "00157",
+      entry: "京",
+      ucs: "U+4EAC",
+      variants: ["亰"],
+      djt: expect.any(String),
+      dkw: expect.any(String),
+      links: expect.objectContaining({ chise: expect.stringContaining("chise.org") }),
+      url: "https://hng-next.kojisho.com/search/%E4%BA%AC",
+    });
   });
 });

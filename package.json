@@ -3,7 +3,7 @@
   "version": "0.1.0",
   "private": true,
   "scripts": {
-    "data": "bun scripts/build-data.ts",
+    "data": "bun scripts/build-data.ts && bun scripts/build-download.ts",
     "dev": "bun run data && next dev",
     "build": "bun run data && next build",
     "start": "next start",

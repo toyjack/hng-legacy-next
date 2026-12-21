@@ -368,6 +368,44 @@ export function getBookGlyphs(data: HngData, id: string, page = 1, perPage = DEF
   };
 }
 
+/** One main.tsv row as a flat record (the dataset download's headword table). */
+export interface HeadwordRecord {
+  main_id: string;
+  entry: string;
+  ucs: string;
+  variants: string[];
+  djt: string;
+  dkw: string;
+  links: Headword["links"];
+  url: string;
+}
+
+export interface DatasetExport {
+  /** Chronological, as listBooks. */
+  books: BookSummary[];
+  /** Every main.tsv row, in main-id order. */
+  headwords: HeadwordRecord[];
+  /** Every glyph: books chronological, each book in glyph-table order (as getBookGlyphs). */
+  glyphs: Glyph[];
+}
+
+/** The whole dataset as three flat tables, for the downloadable files. */
+export function exportDataset(data: HngData): DatasetExport {
+  const idx = index(data);
+  const records = data.mainById.map((m) => {
+    const h = headwords([m], m.entry)[0]!;
+    return { main_id: m.id, entry: m.entry, ucs: h.ucs, variants: h.variants, djt: m.djt, dkw: m.dkw, links: h.links, url: guiUrl.character(m.entry) };
+  });
+  const glyphs: Glyph[] = [];
+  for (const book of idx.books) {
+    for (const raw of data.glyphs(book.id)) {
+      const main = data.main(raw.id);
+      if (main) glyphs.push(glyph(book, main, raw));
+    }
+  }
+  return { books: idx.books, headwords: records, glyphs };
+}
+
 // ---- view helpers (presentation only; they never filter or reorder glyphs) ----
 
 /** Grouped view: the six region/kind sections, books chronological inside each. */

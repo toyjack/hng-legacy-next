@@ -49,3 +49,6 @@ next-env.d.ts
 # Playwright
 /test-results/
 /playwright-report/
+
+# generated dataset download (bun run data)
+/public/data/

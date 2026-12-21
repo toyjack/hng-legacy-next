@@ -12,7 +12,6 @@
 
 ## 功能（`roadmap.md`「后续版本」）
 
-- [ ] **数据集下载**：`/data/hng-{version}.json|csv`，附 sha256、CC BY-SA 4.0 许可说明和出处。只含 `books.tsv` 里的书目（不含 `01_khh`）。
 - [ ] **Claude 插件 / Skill**：打包 MCP（`https://hng-next.kojisho.com/api/mcp`）和「HNG 字形研究」Skill（类型代码、年代口径、引用格式、与 CHISE 的关系），并登记到 MCP Registry。
 
 ## 数据（等负责人判断，见 `open-questions.md`）

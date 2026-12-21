@@ -3,6 +3,7 @@
  * the image redirect, the AI entry points and the API contracts that clients
  * depend on. Read-only; safe to run against preview and production.
  */
+import { createHash } from "node:crypto";
 import { expect, test } from "@playwright/test";
 
 const KYO = encodeURIComponent("京");
@@ -148,5 +149,25 @@ test.describe("API and AI entry points", () => {
     const json = JSON.parse(text.startsWith("{") ? text : text.split("\n").find((l) => l.startsWith("data: "))!.slice(6));
     expect(json.result.structuredContent.char).toBe("京");
     expect(json.result.isError ?? false).toBe(false);
+  });
+});
+
+test.describe("Dataset download", () => {
+  test("the page lists the files; the manifest's checksums match what is served", async ({ page, request }) => {
+    await page.goto("/data");
+    await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
+    const manifest = await (await request.get("/data/index.json")).json();
+    expect(manifest.license.name).toBe("CC BY-SA 4.0");
+    for (const f of manifest.files) {
+      await expect(page.locator(`a[href="/data/${f.name}"]`)).toBeVisible();
+      // the small files are fetched whole and hashed; the large ones only by header
+      const res = f.bytes < 100_000 ? await request.get(`/data/${f.name}`) : await request.head(`/data/${f.name}`);
+      expect(res.status()).toBe(200);
+      expect(res.headers()["access-control-allow-origin"]).toBe("*");
+      if (f.name.endsWith(".csv")) expect(res.headers()["content-type"]).toContain("text/csv");
+      if (f.bytes < 100_000) {
+        expect(createHash("sha256").update(await res.body()).digest("hex")).toBe(f.sha256);
+      }
+    }
   });
 });

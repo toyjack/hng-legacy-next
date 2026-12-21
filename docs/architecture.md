@@ -35,6 +35,7 @@ data/tsv/*.tsv ──(bun run data)──▶ src/generated/hng-data.json   （�
 | `src/lib/legacy/` | 冻结的 v1/v2：序列化与怪异行为，**不要「修复」** |
 | `src/lib/v3/` | v3 HTTP 约定、端点逻辑、OpenAPI |
 | `src/lib/mcp/` | MCP 服务器：`server.ts`（工具定义，只调 `results.ts`）、`http.ts`（`/api/mcp` 处理函数 + CORS） |
+| `src/lib/download/` | 数据集下载：`files.ts`（由 `exportDataset` 生成 JSON / CSV / README / SHA256SUMS 和清单）、`release.ts`（版本号与内容指纹）；`scripts/build-download.ts` 写到 `public/data/` |
 | `src/lib/ai/` | 面向 AI 的出口：`markdown.ts`（视图模型 → Markdown，MCP 文本也用它）、`markdown-views.ts`（`.md` 路由与 Accept 协商）、`llms.ts`、`jsonld.ts` |
 | `src/app/md/**` | Markdown 视图的内部 Route Handler（只由 proxy 改写进来，直接访问 `/md/...` 是 404） |
 | `src/app/llms.txt`、`llms-full.txt`、`sitemap.ts`、`robots.ts` | 构建时预渲染 |
@@ -58,7 +59,7 @@ data/tsv/*.tsv ──(bun run data)──▶ src/generated/hng-data.json   （�
 | `dataset.ts` | `HngData`（`mainById` 按主键排序 = 旧 InnoDB 顺序）、`getHngData()` |
 | `search.ts` | 两种匹配模式；`findMain`、`joinBook` |
 | `collation.ts` | `utf8mb4_unicode_ci` 近似：NFKD、去组合符、小写、片假名→平假名、补充平面字符全部等价、PAD SPACE、LIKE |
-| `results.ts` | **视图模型**：`getCharacterResult`、`compareCharacters`、`listBooks`、`getBook`、`getBookGlyphs`、`groupByType`、`groupByCentury`、`normalizeQuery` |
+| `results.ts` | **视图模型**：`getCharacterResult`、`compareCharacters`、`listBooks`、`getBook`、`getBookGlyphs`、`exportDataset`（数据集下载）、`groupByType`、`groupByCentury`、`normalizeQuery` |
 | `sort.ts` | 年代顺序：`date_order` 按整数，再按 fcode |
 | `chise.ts` | CHISE 字 ID（`0630a` → 6301）、hngcard、CHISE 链接 |
 | `fcode.ts` / `php.ts` / `unicode.ts` | `(Hnn)` 解析、PHP `(int)` 语义、`U+XXXX` |

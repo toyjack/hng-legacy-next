@@ -10,6 +10,7 @@
   "nav": {
     "books": "文献列表",
     "about": "简介",
+    "data": "数据下载",
     "api": "API",
     "menu": "菜单",
     "main": "主菜单",
@@ -114,7 +115,8 @@
     "source": "数据著作权归漢字字体規範史データセット保存会所有。原始数据与详细信息请见 <link>www.hng-data.org</link>。",
     "licenseTitle": "使用条件",
     "oldSite": "旧版单字检索：<link>search.hng-data.org</link>",
-    "license": "数据以<link>知识共享 署名—相同方式共享 4.0 国际（CC BY-SA 4.0）</link>许可协议提供。使用时请注明出处（漢字字体規範史データセット保存会）；发布改编后的作品时，须采用相同的许可协议。"
+    "license": "数据以<link>知识共享 署名—相同方式共享 4.0 国际（CC BY-SA 4.0）</link>许可协议提供。使用时请注明出处（漢字字体規範史データセット保存会）；发布改编后的作品时，须采用相同的许可协议。",
+    "download": "全部数据可以<link>下载</link>（JSON、CSV）。"
   },
   "apiDocs": {
     "title": "API",
@@ -147,5 +149,26 @@
   "footer": {
     "source": "数据出处",
     "license": "许可"
+  },
+  "data": {
+    "title": "数据下载",
+    "intro": "本站的全部数据（文献、见出し字、字形）以 JSON 和 CSV 提供，数值与页面、API、MCP 一致。不含字形图片，可通过各字形的 image_url 获取。",
+    "version": "版本 {version}（文献 {books} 种，见出し字 {headwords} 字・{records} 项，字形 {glyphs} 个）",
+    "filesTitle": "文件",
+    "file": "文件",
+    "content": "内容",
+    "size": "大小",
+    "c_all": "全部三张表及元数据（JSON）",
+    "c_books": "文献",
+    "c_headwords": "见出し字",
+    "c_glyphs": "字形",
+    "c_readme": "许可、引用方式、字段说明",
+    "c_checksums": "SHA-256 校验值",
+    "manifest": "文件清单（机器可读）：<link>/data/index.json</link>",
+    "formatTitle": "格式",
+    "format": "CSV 为 UTF-8（无 BOM）、逗号分隔、CRLF 换行，第一行为表头。在 Excel 中请用「数据」→「从文本/CSV」并选择 UTF-8 打开。各字段含义见 README。",
+    "licenseTitle": "许可",
+    "license": "数据以 <link>CC BY-SA 4.0</link> 许可提供。使用时请注明出处「漢字字体規範史データセット保存会」，改编后的数据须以相同许可发布。",
+    "citeTitle": "引用"
   }
 }

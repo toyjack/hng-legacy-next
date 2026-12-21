@@ -60,6 +60,7 @@ export function SiteHeader() {
             [
               ["/books", "nav.books"],
               ["/about", "nav.about"],
+              ["/data", "nav.data"],
               ["/api-docs", "nav.api"],
             ] as const
           ).map(([href, key]) => (

@@ -10,6 +10,7 @@
   "nav": {
     "books": "Sources",
     "about": "About",
+    "data": "Data",
     "api": "API",
     "menu": "Menu",
     "main": "Main menu",
@@ -114,7 +115,8 @@
     "source": "Copyright in the data belongs to the 漢字字体規範史データセット保存会. See <link>www.hng-data.org</link> for the original data and details.",
     "licenseTitle": "Terms of use",
     "oldSite": "Previous character search: <link>search.hng-data.org</link>",
-    "license": "The data is available under the <link>Creative Commons Attribution-ShareAlike 4.0 International (CC BY-SA 4.0)</link> license. Credit the 漢字字体規範史データセット保存会 when you use it, and share adapted versions under the same license."
+    "license": "The data is available under the <link>Creative Commons Attribution-ShareAlike 4.0 International (CC BY-SA 4.0)</link> license. Credit the 漢字字体規範史データセット保存会 when you use it, and share adapted versions under the same license.",
+    "download": "The whole dataset can be <link>downloaded</link> (JSON, CSV)."
   },
   "apiDocs": {
     "title": "API",
@@ -147,5 +149,26 @@
   "footer": {
     "source": "Data source",
     "license": "License"
+  },
+  "data": {
+    "title": "Download the data",
+    "intro": "The complete data of this site (sources, headwords, glyphs) as JSON and CSV. The values are the same as on the pages, in the API and in the MCP server. Glyph images are not included; each glyph's image_url points at its image.",
+    "version": "Version {version} ({books} sources, {headwords} headwords in {records} records, {glyphs} glyphs)",
+    "filesTitle": "Files",
+    "file": "File",
+    "content": "Content",
+    "size": "Size",
+    "c_all": "All three tables and metadata (JSON)",
+    "c_books": "Sources",
+    "c_headwords": "Headwords",
+    "c_glyphs": "Glyphs",
+    "c_readme": "License, citation and field guide",
+    "c_checksums": "SHA-256 checksums",
+    "manifest": "Machine-readable file list: <link>/data/index.json</link>",
+    "formatTitle": "Format",
+    "format": "CSV files are UTF-8 (no BOM), comma-separated, with CRLF line ends and a header row. In Excel, open them via Data > From Text/CSV and choose UTF-8. See the README for the meaning of each field.",
+    "licenseTitle": "License",
+    "license": "The data is available under <link>CC BY-SA 4.0</link>. Credit the 漢字字体規範史データセット保存会 when you use it, and share adapted data under the same license.",
+    "citeTitle": "Citation"
   }
 }

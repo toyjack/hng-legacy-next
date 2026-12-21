@@ -3,6 +3,7 @@ import { useFormatter, useTranslations } from "next-intl";
 import { getTranslations } from "next-intl/server";
 import { getHngData } from "@/lib/hng/dataset";
 import { datasetStats, type DatasetStats } from "@/lib/hng/results";
+import { Link } from "@/i18n/navigation";
 import { LICENSE_URL, SOURCE_URL } from "@/lib/site";
 
 const OLD_SITE = "https://search.hng-data.org/";
@@ -44,6 +45,7 @@ function About({ counts }: { counts: DatasetStats }) {
           ),
         })}
       </p>
+      <p>{t.rich("download", { link: (chunks) => <Link href="/data">{chunks}</Link> })}</p>
       <p className="mt-8 text-sm text-mute">{t.rich("oldSite", { link: (chunks) => <a href={OLD_SITE}>{chunks}</a> })}</p>
     </article>
   );
